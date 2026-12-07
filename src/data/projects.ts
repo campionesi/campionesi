@@ -243,6 +243,7 @@ export const projects: Project[] = [
   {
     slug: 'via-piranesi',
     planimetria: '/planimetria via piranesi.pdf',
+    modelli3d: [{ src: '/3d/piranesi-app-1.html', titolo: 'Appartamento 1 — con terrazzo' }],
     title: 'Via Piranesi',
     zona: 'Porta Vittoria',
     indirizzo: 'Via Piranesi, Milano',
