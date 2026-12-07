@@ -93,69 +93,162 @@ export default function ProgettoClient({ project }: { project: Project | null })
                 <p className="body-text mb-12">{project.description}</p>
               </AnimatedSection>
 
-              {project.modelli3d && project.modelli3d.length > 0 && (
+              {project.appartamenti && project.appartamenti.length > 0 ? (
                 <AnimatedSection delay={0.1}>
-                  <h3 className="font-serif text-2xl font-semibold mb-3 flex items-center gap-3">
-                    <Box size={22} className="text-brand-oro" /> Esplora in 3D
-                  </h3>
-                  <p className="font-sans text-sm text-brand-blu/60 mb-8">
-                    Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;. Arredi e finiture sono quelli che usiamo nei nostri appartamenti.
-                  </p>
-                  <div className="space-y-10 mb-12">
-                    {project.modelli3d.map(m => (
-                      <div key={m.src}>
-                        <div className="flex items-center justify-end mb-3">
-                          <a
-                            href={m.src}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
-                          >
-                            Schermo intero <ExternalLink size={13} />
-                          </a>
-                        </div>
-                        {/* Desktop: iframe embed */}
-                        <div className="hidden md:block relative w-full aspect-[16/10] bg-brand-beige overflow-hidden">
-                          <iframe
-                            src={m.src}
-                            title={`Modello 3D — ${project.title}, ${m.titolo}`}
-                            className="absolute inset-0 w-full h-full border-0"
-                            allow="fullscreen; xr-spatial-tracking"
-                            loading="lazy"
-                          />
-                        </div>
-                        {/* Mobile: open fullscreen button */}
-                        <a
-                          href={m.src}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors"
-                        >
-                          <Box size={24} className="text-brand-oro" />
-                          <span className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu">Esplora in 3D</span>
-                          <ExternalLink size={16} className="text-brand-oro" />
-                        </a>
-                      </div>
+                  {/* Nav appartamenti */}
+                  <div className="flex gap-3 mb-10 border-b border-brand-beige-dark pb-4">
+                    {project.appartamenti.map((a, i) => (
+                      <a
+                        key={i}
+                        href={`#appartamento-${i + 1}`}
+                        className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu/50 hover:text-brand-oro transition-colors"
+                      >
+                        {a.titolo}
+                      </a>
                     ))}
                   </div>
-                </AnimatedSection>
-              )}
 
-              {project.renders && project.renders.length > 0 && (
-                <AnimatedSection delay={0.15}>
-                  <h3 className="font-serif text-2xl font-semibold mb-8">Render del progetto</h3>
-                  <div className="grid grid-cols-2 gap-3 mb-12">
-                    {project.renders.map((src, i) => (
-                      <div key={i} className="overflow-hidden aspect-[4/3] bg-brand-beige">
-                        <img
-                          src={src}
-                          alt={`Render ${i + 1} — ${project.title}`}
-                          className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                        />
+                  <div className="space-y-20 mb-12">
+                    {project.appartamenti.map((a, i) => (
+                      <div key={i} id={`appartamento-${i + 1}`}>
+                        <h3 className="font-serif text-2xl font-semibold mb-2">{a.titolo}</h3>
+                        {a.descrizione && (
+                          <p className="font-sans text-sm text-brand-blu/60 mb-8">{a.descrizione}</p>
+                        )}
+
+                        {/* Render */}
+                        {a.renders.length > 0 && (
+                          <div className="mb-10">
+                            <div className="grid grid-cols-2 gap-3">
+                              {a.renders.map((src, j) => (
+                                <a
+                                  key={j}
+                                  href={src}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="overflow-hidden aspect-[4/3] bg-brand-beige block"
+                                >
+                                  <img
+                                    src={src}
+                                    alt={`${a.titolo} — render ${j + 1}`}
+                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                                  />
+                                </a>
+                              ))}
+                            </div>
+                            <p className="font-sans text-xs text-brand-blu/40 mt-3">Immagini indicative: arredi e finiture possono variare.</p>
+                          </div>
+                        )}
+
+                        {/* Modello 3D */}
+                        {a.modello3d && (
+                          <div>
+                            <h4 className="font-serif text-lg font-semibold mb-3 flex items-center gap-2">
+                              <Box size={18} className="text-brand-oro" /> Esplora in 3D
+                            </h4>
+                            <p className="font-sans text-sm text-brand-blu/60 mb-4">
+                              Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;.
+                            </p>
+                            <div className="flex items-center justify-end mb-2">
+                              <a
+                                href={a.modello3d}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
+                              >
+                                Schermo intero <ExternalLink size={13} />
+                              </a>
+                            </div>
+                            <div className="hidden md:block relative w-full aspect-[16/10] bg-brand-beige overflow-hidden">
+                              <iframe
+                                src={a.modello3d}
+                                title={`Modello 3D — ${project.title}, ${a.titolo}`}
+                                className="absolute inset-0 w-full h-full border-0"
+                                allow="fullscreen; xr-spatial-tracking"
+                                loading="lazy"
+                              />
+                            </div>
+                            <a
+                              href={a.modello3d}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors"
+                            >
+                              <Box size={24} className="text-brand-oro" />
+                              <span className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu">Esplora in 3D</span>
+                              <ExternalLink size={16} className="text-brand-oro" />
+                            </a>
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
                 </AnimatedSection>
+              ) : (
+                <>
+                  {project.modelli3d && project.modelli3d.length > 0 && (
+                    <AnimatedSection delay={0.1}>
+                      <h3 className="font-serif text-2xl font-semibold mb-3 flex items-center gap-3">
+                        <Box size={22} className="text-brand-oro" /> Esplora in 3D
+                      </h3>
+                      <p className="font-sans text-sm text-brand-blu/60 mb-8">
+                        Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;. Arredi e finiture sono quelli che usiamo nei nostri appartamenti.
+                      </p>
+                      <div className="space-y-10 mb-12">
+                        {project.modelli3d.map(m => (
+                          <div key={m.src}>
+                            <div className="flex items-center justify-end mb-3">
+                              <a
+                                href={m.src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
+                              >
+                                Schermo intero <ExternalLink size={13} />
+                              </a>
+                            </div>
+                            <div className="hidden md:block relative w-full aspect-[16/10] bg-brand-beige overflow-hidden">
+                              <iframe
+                                src={m.src}
+                                title={`Modello 3D — ${project.title}, ${m.titolo}`}
+                                className="absolute inset-0 w-full h-full border-0"
+                                allow="fullscreen; xr-spatial-tracking"
+                                loading="lazy"
+                              />
+                            </div>
+                            <a
+                              href={m.src}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors"
+                            >
+                              <Box size={24} className="text-brand-oro" />
+                              <span className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu">Esplora in 3D</span>
+                              <ExternalLink size={16} className="text-brand-oro" />
+                            </a>
+                          </div>
+                        ))}
+                      </div>
+                    </AnimatedSection>
+                  )}
+
+                  {project.renders && project.renders.length > 0 && (
+                    <AnimatedSection delay={0.15}>
+                      <h3 className="font-serif text-2xl font-semibold mb-8">Render del progetto</h3>
+                      <div className="grid grid-cols-2 gap-3 mb-12">
+                        {project.renders.map((src, j) => (
+                          <div key={j} className="overflow-hidden aspect-[4/3] bg-brand-beige">
+                            <img
+                              src={src}
+                              alt={`Render ${j + 1} — ${project.title}`}
+                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </AnimatedSection>
+                  )}
+                </>
               )}
 
               <AnimatedSection delay={0.2}>

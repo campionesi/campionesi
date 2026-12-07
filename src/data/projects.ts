@@ -19,6 +19,7 @@ export interface Project {
   planimetria?: string
   renders?: string[]
   modelli3d?: { src: string; titolo: string }[]
+  appartamenti?: { titolo: string; descrizione?: string; modello3d?: string; renders: string[] }[]
   finiture: string[]
   images: string[]
   hero: string
@@ -243,7 +244,33 @@ export const projects: Project[] = [
   {
     slug: 'via-piranesi',
     planimetria: '/planimetria via piranesi.pdf',
-    modelli3d: [{ src: '/3d/piranesi-app-1.html', titolo: 'Appartamento 1 — con terrazzo' }],
+    appartamenti: [
+      {
+        titolo: 'Appartamento 1 — con terrazzo',
+        descrizione: 'Bilocale con terrazzo privato di 20 mq. Soggiorno aperto sulla cucina, camera matrimoniale, bagno e accesso diretto al terrazzo.',
+        modello3d: '/3d/piranesi-app-1.html',
+        renders: [
+          '/render/piranesi/piranesi-app1-1-zona-giorno.jpg',
+          '/render/piranesi/piranesi-app1-2-cucina.jpg',
+          '/render/piranesi/piranesi-app1-3-camera.jpg',
+          '/render/piranesi/piranesi-app1-4-bagno.jpg',
+          '/render/piranesi/piranesi-app1-5-terrazzo.jpg',
+          '/render/piranesi/piranesi-app1-6-ingresso.jpg',
+        ],
+      },
+      {
+        titolo: 'Appartamento 2',
+        descrizione: 'Bilocale luminoso con soggiorno, cucina a vista, camera matrimoniale e bagno.',
+        modello3d: '/3d/piranesi-app-2.html',
+        renders: [
+          '/render/piranesi/piranesi-app2-1-soggiorno.jpg',
+          '/render/piranesi/piranesi-app2-2-cucina.jpg',
+          '/render/piranesi/piranesi-app2-3-camera.jpg',
+          '/render/piranesi/piranesi-app2-4-bagno.jpg',
+          '/render/piranesi/piranesi-app2-5-ingresso.jpg',
+        ],
+      },
+    ],
     title: 'Via Piranesi',
     zona: 'Porta Vittoria',
     indirizzo: 'Via Piranesi, Milano',
