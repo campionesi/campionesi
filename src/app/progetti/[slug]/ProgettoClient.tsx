@@ -110,12 +110,13 @@ export default function ProgettoClient({ project }: { project: Project | null })
                             href={m.src}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
+                            className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
                           >
                             Schermo intero <ExternalLink size={13} />
                           </a>
                         </div>
-                        <div className="relative w-full aspect-[4/3] md:aspect-[16/10] bg-brand-beige overflow-hidden">
+                        {/* Desktop: iframe embed */}
+                        <div className="hidden md:block relative w-full aspect-[16/10] bg-brand-beige overflow-hidden">
                           <iframe
                             src={m.src}
                             title={`Modello 3D — ${project.title}, ${m.titolo}`}
@@ -124,6 +125,17 @@ export default function ProgettoClient({ project }: { project: Project | null })
                             loading="lazy"
                           />
                         </div>
+                        {/* Mobile: open fullscreen button */}
+                        <a
+                          href={m.src}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors"
+                        >
+                          <Box size={24} className="text-brand-oro" />
+                          <span className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu">Esplora in 3D</span>
+                          <ExternalLink size={16} className="text-brand-oro" />
+                        </a>
                       </div>
                     ))}
                   </div>
