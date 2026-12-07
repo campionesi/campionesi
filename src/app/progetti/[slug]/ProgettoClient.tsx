@@ -130,24 +130,6 @@ export default function ProgettoClient({ project }: { project: Project | null })
                 </AnimatedSection>
               )}
 
-              {project.modelli3d && project.modelli3d.length > 0 && (
-                <AnimatedSection delay={0.12}>
-                  <h3 className="font-serif text-2xl font-semibold mb-8">Esplora in 3D</h3>
-                  {project.modelli3d.map((m, i) => (
-                    <div key={i} className="mb-6">
-                      <div className="w-full overflow-hidden" style={{ height: '600px' }}>
-                        <iframe
-                          src={m.src}
-                          title={m.titolo}
-                          className="w-full h-full border-0"
-                          allowFullScreen
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </AnimatedSection>
-              )}
-
               {project.renders && project.renders.length > 0 && (
                 <AnimatedSection delay={0.15}>
                   <h3 className="font-serif text-2xl font-semibold mb-8">Render del progetto</h3>

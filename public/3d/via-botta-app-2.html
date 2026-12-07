@@ -65,10 +65,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--oak);outline-of
     <button id="tDay" aria-pressed="true">Giorno</button>
     <button id="tNight" aria-pressed="false">Sera</button>
   </div>
-  <div class="seg" role="group" aria-label="Qualità">
-    <button id="qHi" aria-pressed="true">Qualità alta</button>
-    <button id="qLo" aria-pressed="false">Fluido</button>
-  </div>
   <div class="rooms" id="rooms"></div>
   <label class="cut" id="cutWrap">Sezione <input id="cut" type="range" min="0.9" max="2.9" step="0.05" value="2.9"></label>
   <p class="help" id="help">Trascina per ruotare, rotella o pizzico per lo zoom, tasto destro o due dita per spostare.</p>
@@ -309,7 +305,7 @@ try{if(EffectComposer&&SSAOPass&&OutputPass&&ShaderPass&&FXAAShader){
   composer.addPass(ssao);composer.addPass(new OutputPass());
   fxaa=new ShaderPass(FXAAShader);composer.addPass(fxaa)}}catch(e){console.warn(e);composer=null}
 let hi=!!composer;
-function setQ(h){hi=h&&!!composer;$('qHi').setAttribute('aria-pressed',hi);$('qLo').setAttribute('aria-pressed',!hi);
+function setQ(h){hi=h&&!!composer;
   renderer.setPixelRatio(hi?Math.min(devicePixelRatio,1.25):Math.min(devicePixelRatio,mobile?1:1.5));sun.shadow.radius=hi?4:1;renderer.shadowMap.needsUpdate=true;size()}
 $('qHi').onclick=()=>{setQ(true);slow=0};$('qLo').onclick=()=>setQ(false);
 let slow=0,fr=0,ft=performance.now();
@@ -364,7 +360,7 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.05);
     ROOMS.forEach(r=>{v.copy(r.v);v.y=Math.min(1.2,clipPlane.constant-.1);v.project(camera);const on=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;
       r.el.style.display=on?'':'none';if(on)r.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-50%)`})}
   if(hi&&composer){try{composer.render()}catch(e){console.warn(e);composer=null;hi=false;renderer.render(scene,camera)}}else renderer.render(scene,camera)});
-setLight(false);setMode('orbit');setQ(true);document.getElementById('load')?.remove();
+setLight(false);setMode('orbit');setQ(false);document.getElementById('load')?.remove();
 </script>
 </body>
 </html>
