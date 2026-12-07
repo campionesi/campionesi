@@ -62,8 +62,6 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--oak);outline-of
     <button id="mWalk" aria-pressed="false">Passeggia</button>
   </div>
   <div class="seg" role="group" aria-label="Luce">
-    <button id="tDay" aria-pressed="true">Giorno</button>
-    <button id="tNight" aria-pressed="false">Sera</button>
   </div>
   <div class="rooms" id="rooms"></div>
   <label class="cut" id="cutWrap">Sezione <input id="cut" type="range" min="0.9" max="2.9" step="0.05" value="2.9"></label>
@@ -276,7 +274,7 @@ fill(600,1250,2.3,1.6,6);fill(450,380,2.3,1.3,5);fill(420,760,2.3,.9,3);
 
 // ---------- day / night ----------
 let night=false;
-function setLight(n){night=n;$('tDay').setAttribute('aria-pressed',!n);$('tNight').setAttribute('aria-pressed',n);
+function setLight(n){night=n;
   sun.visible=!n;winLights.forEach(l=>l.intensity=n?0:4);hemi.intensity=n?.08:.35;
   mat.out.color.setScalar(n?.08:1);Object.values(mat).forEach(m=>{if('envMapIntensity' in m)m.envMapIntensity=(m.userData.e??=m.envMapIntensity)*(n?.18:1)});
   warm.forEach(([l,i])=>l.intensity=i*(n?1.15:.7));renderer.toneMappingExposure=n?1.25:1;
@@ -326,7 +324,6 @@ function goWalk(r){const [x,z,lx,lz]=r.w;walk.pos.set(wx(x),1.6,wz(z));walk.yaw=
 function goOrbit(r){const t=r?new THREE.Vector3(wx(r.c[0]),0,wz(r.c[1])):new THREE.Vector3();
   const p=r?t.clone().add(new THREE.Vector3(-3,4.4,2.6)):new THREE.Vector3(-7.5,9.5,7);tween={t,p,k:0}}
 $('mOrbit').onclick=()=>setMode('orbit');$('mWalk').onclick=()=>setMode('walk');
-$('tDay').onclick=()=>setLight(false);$('tNight').onclick=()=>setLight(true);
 $('cut').oninput=e=>{if(mode==='orbit')clipPlane.constant=+e.target.value};
 $('rooms').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=ROOMS[b.dataset.i];mode==='walk'?goWalk(r):goOrbit(r)};
 addEventListener('keydown',e=>{walk.keys[e.key.toLowerCase()]=true});addEventListener('keyup',e=>{walk.keys[e.key.toLowerCase()]=false});
