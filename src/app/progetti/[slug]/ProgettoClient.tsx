@@ -104,8 +104,7 @@ export default function ProgettoClient({ project }: { project: Project | null })
                   <div className="space-y-10 mb-12">
                     {project.modelli3d.map(m => (
                       <div key={m.src}>
-                        <div className="flex items-center justify-between mb-3">
-                          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-brand-blu">{m.titolo}</span>
+                        <div className="flex items-center justify-end mb-3">
                           <a
                             href={m.src}
                             target="_blank"
