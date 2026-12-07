@@ -256,10 +256,6 @@ export const projects: Project[] = [
     anno: '2027',
     consegna: 'Febbraio 2027',
     unita: 2,
-    modelli3d: [
-      { src: '/3d/piranesi-app-1.html', titolo: 'Appartamento 1 — con terrazzo' },
-      { src: '/3d/piranesi-app-2.html', titolo: 'Appartamento 2' },
-    ],
     finiture: ['Parquet in rovere massello', 'Cucine italiane su misura', 'Sanitari sospesi di design', 'Infissi in legno con doppio vetro', 'Impianti completamente rifatti'],
     images: [
       'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80',
