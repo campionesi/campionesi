@@ -218,10 +218,10 @@ box(686,900,727,1200,.06,.44,mat.tortD,{r:.006});[[690,905],[690,1195]].forEach(
 box(724,962,727,1138,1.0,1.62,mat.tv,{r:.004});block(684,893,727,1205);
 box(330,893,470,906,2.35,2.62,mat.split,{r:.02});box(333,905,467,907,2.38,2.4,mat.gap,{sh:false});
 // dining
-cyl(350,1285,.46,.74,.752,mat.glass,64).castShadow=false;
-[Math.PI/4,-Math.PI/4].forEach(a=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.78,.72,.05),mat.oak);l.position.set(wx(350),.37,wz(1285));l.rotation.y=a;l.castShadow=l.receiveShadow=true;root.add(l)});
-block(290,1225,410,1345);
-[45,135,225,315].forEach(d=>{const a=d*Math.PI/180,r=.6,g=new THREE.Group();g.position.set(wx(350)+Math.cos(a)*r,0,wz(1285)+Math.sin(a)*r);g.rotation.y=Math.PI/2-a+.08;
+cyl(350,1285,.34,.74,.752,mat.glass,64).castShadow=false;
+[Math.PI/4,-Math.PI/4].forEach(a=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.6,.72,.05),mat.oak);l.position.set(wx(350),.37,wz(1285));l.rotation.y=a;l.castShadow=l.receiveShadow=true;root.add(l)});
+block(300,1240,400,1335);
+[135,225,315].forEach(d=>{const a=d*Math.PI/180,r=.52,g=new THREE.Group();g.position.set(wx(350)+Math.cos(a)*r,0,wz(1285)+Math.sin(a)*r);g.rotation.y=Math.PI/2-a+.08;
   const seat=new THREE.Mesh(new THREE.BoxGeometry(.44,.05,.42),mat.chair);seat.position.y=.46;
   const back=new THREE.Mesh(new THREE.BoxGeometry(.44,.36,.035),mat.chair);back.position.set(0,.68,.2);back.rotation.x=-.14;
   [[-.17,-.16],[.17,-.16],[-.17,.16],[.17,.16]].forEach(([x,z])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.014,.01,.46,10),mat.oak);l.position.set(x*1.05,.22,z*1.05);l.rotation.z=x*.45;l.rotation.x=-z*.45;l.castShadow=true;g.add(l)});
