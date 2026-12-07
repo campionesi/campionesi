@@ -18,6 +18,7 @@ export interface Project {
   personalizzabile?: boolean
   planimetria?: string
   renders?: string[]
+  modelli3d?: { src: string; titolo: string }[]
   finiture: string[]
   images: string[]
   hero: string
@@ -173,6 +174,7 @@ export const projects: Project[] = [
   {
     slug: 'via-botta',
     planimetria: '/planimetria-via-botta.pdf',
+    modelli3d: [{ src: '/3d/via-botta-app-2.html', titolo: 'Appartamento 2' }],
     title: 'Via Botta',
     zona: 'Porta Romana',
     indirizzo: 'Via Botta, Milano',

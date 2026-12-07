@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowLeft, MapPin, Maximize2, DoorOpen, Building, Calendar, Check, Download } from 'lucide-react'
+import { ArrowLeft, MapPin, Maximize2, DoorOpen, Building, Calendar, Check, Download, Box, ExternalLink } from 'lucide-react'
 import { Project } from '@/data/projects'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -92,6 +92,61 @@ export default function ProgettoClient({ project }: { project: Project | null })
                 <h2 className="heading-section mb-6">Il Progetto</h2>
                 <p className="body-text mb-12">{project.description}</p>
               </AnimatedSection>
+
+              {project.modelli3d && project.modelli3d.length > 0 && (
+                <AnimatedSection delay={0.1}>
+                  <h3 className="font-serif text-2xl font-semibold mb-3 flex items-center gap-3">
+                    <Box size={22} className="text-brand-oro" /> Esplora in 3D
+                  </h3>
+                  <p className="font-sans text-sm text-brand-blu/60 mb-8">
+                    Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;. Arredi e finiture sono quelli che usiamo nei nostri appartamenti.
+                  </p>
+                  <div className="space-y-10 mb-12">
+                    {project.modelli3d.map(m => (
+                      <div key={m.src}>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="font-sans text-xs font-semibold uppercase tracking-wider text-brand-blu">{m.titolo}</span>
+                          <a
+                            href={m.src}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
+                          >
+                            Schermo intero <ExternalLink size={13} />
+                          </a>
+                        </div>
+                        <div className="relative w-full aspect-[4/3] md:aspect-[16/10] bg-brand-beige overflow-hidden">
+                          <iframe
+                            src={m.src}
+                            title={`Modello 3D — ${project.title}, ${m.titolo}`}
+                            className="absolute inset-0 w-full h-full border-0"
+                            allow="fullscreen; xr-spatial-tracking"
+                            loading="lazy"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </AnimatedSection>
+              )}
+
+              {project.modelli3d && project.modelli3d.length > 0 && (
+                <AnimatedSection delay={0.12}>
+                  <h3 className="font-serif text-2xl font-semibold mb-8">Esplora in 3D</h3>
+                  {project.modelli3d.map((m, i) => (
+                    <div key={i} className="mb-6">
+                      <div className="w-full overflow-hidden" style={{ height: '600px' }}>
+                        <iframe
+                          src={m.src}
+                          title={m.titolo}
+                          className="w-full h-full border-0"
+                          allowFullScreen
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </AnimatedSection>
+              )}
 
               {project.renders && project.renders.length > 0 && (
                 <AnimatedSection delay={0.15}>
