@@ -239,10 +239,6 @@ export const projects: Project[] = [
       'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1200&q=80',
     ],
     hero: 'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1600&q=80',
-    modelli3d: [
-      { src: '/3d/maj-app-1.html', titolo: 'Appartamento A' },
-      { src: '/3d/maj-app-2.html', titolo: 'Appartamento B — con cabina armadio' },
-    ],
   },
   {
     slug: 'via-piranesi',
