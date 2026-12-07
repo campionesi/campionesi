@@ -307,7 +307,7 @@ try{if(EffectComposer&&SSAOPass&&OutputPass&&ShaderPass&&FXAAShader){
 let hi=!!composer;
 function setQ(h){hi=h&&!!composer;
   renderer.setPixelRatio(hi?Math.min(devicePixelRatio,1.25):Math.min(devicePixelRatio,mobile?1:1.5));sun.shadow.radius=hi?4:1;renderer.shadowMap.needsUpdate=true;size()}
-$('qHi').onclick=()=>{setQ(true);slow=0};$('qLo').onclick=()=>setQ(false);
+
 let slow=0,fr=0,ft=performance.now();
 
 // ---------- controls ----------
