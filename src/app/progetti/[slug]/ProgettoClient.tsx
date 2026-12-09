@@ -140,8 +140,8 @@ function Tour3D({ src, titolo }: { src: string; titolo: string }) {
   )
 }
 
-// ── Sticky nav appartamenti con IntersectionObserver ──────────────────────
-function StickyNav({ appartamenti, blockIds }: {
+// ── Nav appartamenti: impilata su mobile, sticky su md+ ──────────────────
+function AppartamentiNav({ appartamenti, blockIds }: {
   appartamenti: { titolo: string; mq?: number; venduto?: boolean }[]
   blockIds: string[]
 }) {
@@ -167,29 +167,57 @@ function StickyNav({ appartamenti, blockIds }: {
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
+  const label = (a: { titolo: string; mq?: number; venduto?: boolean }) =>
+    `${a.titolo}${a.mq ? ` · ${a.mq} mq` : ''}${a.venduto ? ' · Venduto' : ''}`
+
   return (
-    <div className="sticky top-16 z-20 bg-white border-b border-brand-beige-dark shadow-sm">
-      <div className="max-w-7xl mx-auto section-padding py-3">
-        <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
-          <span className="font-sans text-xs text-brand-blu/40 uppercase tracking-wider shrink-0 mr-2">
-            {appartamenti.length} appartamenti
-          </span>
+    <>
+      {/* Mobile: bottoni impilati, niente sticky */}
+      <div id="nav-appartamenti" className="md:hidden section-padding py-6 bg-white border-b border-brand-beige-dark">
+        <p className="font-sans text-xs text-brand-blu/40 uppercase tracking-wider mb-3">
+          {appartamenti.length} appartamenti in questo progetto
+        </p>
+        <div className="flex flex-col gap-2">
           {appartamenti.map((a, i) => (
             <button
               key={i}
               onClick={() => scrollTo(blockIds[i])}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-sans font-semibold uppercase tracking-wider transition-colors ${
-                activeIdx === i
+              className={`w-full text-left px-4 py-3 text-sm font-sans font-semibold uppercase tracking-wider transition-colors leading-snug ${
+                i === 0
                   ? 'bg-brand-blu text-white'
-                  : 'bg-brand-beige text-brand-blu/60 hover:bg-brand-beige-dark'
+                  : 'bg-brand-beige text-brand-blu/70 hover:bg-brand-beige-dark'
               }`}
             >
-              {a.titolo}{a.mq ? ` · ${a.mq} mq` : ''}{a.venduto ? ' · Venduto' : ''}
+              {label(a)}
             </button>
           ))}
         </div>
       </div>
-    </div>
+
+      {/* Desktop/tablet: barra sticky con IntersectionObserver */}
+      <div className="hidden md:block sticky top-16 z-20 bg-white border-b border-brand-beige-dark shadow-sm">
+        <div className="max-w-7xl mx-auto section-padding py-3">
+          <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+            <span className="font-sans text-xs text-brand-blu/40 uppercase tracking-wider shrink-0 mr-2">
+              {appartamenti.length} appartamenti
+            </span>
+            {appartamenti.map((a, i) => (
+              <button
+                key={i}
+                onClick={() => scrollTo(blockIds[i])}
+                className={`shrink-0 inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-sans font-semibold uppercase tracking-wider transition-colors ${
+                  activeIdx === i
+                    ? 'bg-brand-blu text-white'
+                    : 'bg-brand-beige text-brand-blu/60 hover:bg-brand-beige-dark'
+                }`}
+              >
+                {label(a)}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
   )
 }
 
@@ -225,12 +253,12 @@ export default function ProgettoClient({ project }: { project: Project | null })
       {hasAppartamenti ? (
         <>
           {/* Hero con immagine */}
-          <section className="relative overflow-hidden" style={{ minHeight: '380px', maxHeight: '620px', height: '60vh' }}>
+          <section className="relative overflow-hidden" style={{ minHeight: '420px', maxHeight: '620px', height: '60vh' }}>
             {project.hero && (
               <img src={project.hero} alt={project.title} className="absolute inset-0 w-full h-full object-cover" />
             )}
             <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70" />
-            <div className="relative z-10 h-full flex flex-col justify-end section-padding pb-10 max-w-7xl mx-auto w-full">
+            <div className="relative z-10 h-full flex flex-col justify-end pt-20 md:pt-0 section-padding pb-10 max-w-7xl mx-auto w-full">
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
                 <Link href="/#progetti" className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-sans mb-6 transition-colors">
                   <ArrowLeft size={16} /> Tutti i progetti
@@ -274,8 +302,8 @@ export default function ProgettoClient({ project }: { project: Project | null })
             </div>
           </div>
 
-          {/* Sticky nav */}
-          <StickyNav appartamenti={project.appartamenti!} blockIds={blockIds} />
+          {/* Nav appartamenti */}
+          <AppartamentiNav appartamenti={project.appartamenti!} blockIds={blockIds} />
 
           {/* Appartamenti in pagina unica */}
           <section className="section-padding py-14 md:py-20">
@@ -286,6 +314,13 @@ export default function ProgettoClient({ project }: { project: Project | null })
                   {i > 0 && <div className="border-t border-brand-beige-dark mb-20" />}
 
                   <div id={blockIds[i]} className="scroll-mt-28">
+                    {/* Link "↑ Tutti gli appartamenti" solo su mobile */}
+                    <div className="md:hidden mb-5">
+                      <a href="#nav-appartamenti" onClick={e => { e.preventDefault(); document.getElementById('nav-appartamenti')?.scrollIntoView({ behavior: 'smooth' }) }}
+                        className="inline-flex items-center gap-1.5 font-sans text-xs text-brand-blu/50 hover:text-brand-oro transition-colors">
+                        ↑ Tutti gli appartamenti
+                      </a>
+                    </div>
                     {a.venduto && (
                       <p className="font-sans text-sm text-brand-blu/50 italic mb-6">
                         Appartamento già venduto, non più disponibile. Render e modello 3D restano come riferimento del progetto.
