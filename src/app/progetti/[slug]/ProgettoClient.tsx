@@ -391,8 +391,8 @@ export default function ProgettoClient({ project }: { project: Project | null })
                               <div>
                                 <span className="block text-[10px] font-sans text-brand-blu/50 uppercase tracking-wider">Locali</span>
                                 <span className="text-sm font-sans font-medium">
-                                  {a.titolo.toLowerCase().includes('trilocale') ? 'Trilocale'
-                                    : a.titolo.toLowerCase().includes('bilocale') ? 'Bilocale'
+                                  {a.titolo.toLowerCase().includes('trilocale') ? '3'
+                                    : a.titolo.toLowerCase().includes('bilocale') ? '2'
                                     : project.locali.split('+')[0].trim()}
                                 </span>
                               </div>

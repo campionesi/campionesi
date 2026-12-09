@@ -189,7 +189,7 @@ export const projects: Project[] = [
     unita: 2,
     appartamenti: [
       {
-        titolo: 'Appartamento 1',
+        titolo: 'Bilocale 1',
         descrizione: 'Bilocale finito e arredato: zona giorno aperta con cucina lineare, tavolo da pranzo e angolo TV, camera matrimoniale con armadio a tutta parete e bagno con doccia a filo pavimento.',
         modello3d: '/3d/botta-app-1.html',
         mq: 40,
@@ -201,7 +201,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        titolo: 'Appartamento 2',
+        titolo: 'Bilocale 2',
         descrizione: 'Bilocale con soggiorno con divano angolare e zona pranzo, cucina lineare, camera matrimoniale con armadio a tutta parete e bagno con doccia. Appartamento già venduto.',
         modello3d: '/3d/via-botta-app-2.html',
         mq: 50,
@@ -274,7 +274,7 @@ export const projects: Project[] = [
     planimetria: '/planimetria-via-maj.pdf',
     appartamenti: [
       {
-        titolo: 'Appartamento A',
+        titolo: 'Bilocale A',
         descrizione: 'Bilocale con soggiorno aperto sul corridoio, cucina lineare e zona pranzo, camera matrimoniale con armadio a tutta parete e bagno finestrato.',
         modello3d: '/3d/maj-app-A.html',
         mq: 55,
@@ -286,7 +286,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        titolo: 'Appartamento B',
+        titolo: 'Bilocale B',
         descrizione: 'Bilocale con soggiorno, cucina ad angolo, camera matrimoniale aperta su una cabina armadio e bagno.',
         modello3d: '/3d/maj-app-B.html',
         mq: 45,
@@ -324,7 +324,7 @@ export const projects: Project[] = [
     planimetria: '/planimetria via piranesi.pdf',
     appartamenti: [
       {
-        titolo: 'Appartamento 1 — con terrazzo',
+        titolo: 'Bilocale con terrazzo',
         descrizione: 'Bilocale con terrazzo privato di 20 mq. Soggiorno aperto sulla cucina, camera matrimoniale, bagno e accesso diretto al terrazzo.',
         modello3d: '/3d/piranesi-app-1.html',
         mq: 55,
@@ -338,7 +338,7 @@ export const projects: Project[] = [
         ],
       },
       {
-        titolo: 'Appartamento 2',
+        titolo: 'Bilocale',
         descrizione: 'Bilocale luminoso con soggiorno, cucina a vista, camera matrimoniale e bagno.',
         modello3d: '/3d/piranesi-app-2.html',
         mq: 50,
