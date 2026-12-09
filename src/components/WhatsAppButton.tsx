@@ -3,10 +3,13 @@
 import { motion } from 'framer-motion'
 import { MessageCircle } from 'lucide-react'
 
-export default function WhatsAppButton() {
+export default function WhatsAppButton({ message }: { message?: string } = {}) {
+  const text = message
+    ? encodeURIComponent(message)
+    : 'Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20progetti%20immobiliari.'
   return (
     <motion.a
-      href="https://wa.me/393454636063?text=Buongiorno%2C%20vorrei%20informazioni%20sui%20vostri%20progetti%20immobiliari."
+      href={`https://wa.me/393454636063?text=${text}`}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}

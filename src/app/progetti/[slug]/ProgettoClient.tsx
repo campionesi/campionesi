@@ -252,6 +252,9 @@ export default function ProgettoClient({ project }: { project: Project | null })
 
       {hasAppartamenti ? (
         <>
+          {/* WhatsApp fisso con messaggio specifico del progetto */}
+          <WhatsAppButton message={`Buongiorno, vorrei informazioni sul progetto ${project.title}.`} />
+
           {/* Hero con immagine */}
           <section className="relative overflow-hidden" style={{ minHeight: '420px', maxHeight: '620px', height: '60vh' }}>
             {project.hero && (
@@ -278,7 +281,7 @@ export default function ProgettoClient({ project }: { project: Project | null })
 
           {/* Fascia dati */}
           <div className="bg-brand-blu text-white section-padding py-5">
-            <div className="max-w-7xl mx-auto flex flex-wrap gap-6 md:gap-10">
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-6 md:gap-10">
               <div>
                 <span className="block text-[10px] font-sans uppercase tracking-widest text-white/40 mb-0.5">Superficie</span>
                 <span className="font-sans text-sm font-medium">{project.mq} mq</span>
@@ -299,6 +302,13 @@ export default function ProgettoClient({ project }: { project: Project | null })
                   <span className="font-sans text-sm font-medium">{project.consegna}</span>
                 </div>
               )}
+              <a
+                href={`https://wa.me/393454636063?text=${encodeURIComponent(`Buongiorno, vorrei informazioni sul progetto ${project.title}.`)}`}
+                target="_blank" rel="noopener noreferrer"
+                className="ml-auto inline-flex items-center gap-2 border border-white/30 text-white hover:border-[#25D366] hover:text-[#25D366] px-5 py-2.5 text-xs font-sans font-semibold uppercase tracking-wider transition-all duration-300"
+              >
+                Scrivi su WhatsApp
+              </a>
             </div>
           </div>
 
@@ -406,7 +416,16 @@ export default function ProgettoClient({ project }: { project: Project | null })
                           </div>
                           <div className="space-y-3">
                             {!a.venduto && (
-                              <ModuloVisita progetto={project.title} appartamento={a.titolo} />
+                              <>
+                                <ModuloVisita progetto={project.title} appartamento={a.titolo} />
+                                <a
+                                  href={`https://wa.me/393454636063?text=${encodeURIComponent(`Buongiorno, vorrei informazioni su ${project.title} – ${a.titolo} e fissare una visita.`)}`}
+                                  target="_blank" rel="noopener noreferrer"
+                                  className="inline-flex items-center justify-center gap-2 w-full border border-brand-blu text-brand-blu px-6 py-3 text-sm font-sans font-medium uppercase tracking-wider hover:bg-brand-blu hover:text-white transition-all duration-300"
+                                >
+                                  Scrivi su WhatsApp
+                                </a>
+                              </>
                             )}
                             {project.planimetria && (
                               <a href={project.planimetria} download
@@ -596,7 +615,7 @@ export default function ProgettoClient({ project }: { project: Project | null })
       )}
 
       <Footer />
-      <WhatsAppButton />
+      {!hasAppartamenti && <WhatsAppButton />}
     </main>
   )
 }
