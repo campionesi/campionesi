@@ -220,7 +220,31 @@ export const projects: Project[] = [
   {
     slug: 'via-maj',
     planimetria: '/planimetria-via-maj.pdf',
-    renders: ['/maj-1.png', '/maj-2.png', '/maj-3.png', '/maj-4.png', '/maj-5.png', '/maj-6.png', '/maj-7.png'],
+    appartamenti: [
+      {
+        titolo: 'Appartamento A',
+        descrizione: 'Bilocale con soggiorno e cucina lineare, zona pranzo, camera matrimoniale con armadio a tutta parete e bagno finestrato.',
+        modello3d: '/3d/maj-app-A.html',
+        renders: [
+          '/render/maj/via-maj-A-1-zona-giorno.jpg',
+          '/render/maj/via-maj-A-2-soggiorno.jpg',
+          '/render/maj/via-maj-A-3-camera.jpg',
+          '/render/maj/via-maj-A-4-bagno.jpg',
+        ],
+      },
+      {
+        titolo: 'Appartamento B',
+        descrizione: 'Bilocale con soggiorno, cucina ad angolo, camera matrimoniale aperta su una cabina armadio e bagno.',
+        modello3d: '/3d/maj-app-B.html',
+        renders: [
+          '/render/maj/via-maj-B-1-soggiorno.jpg',
+          '/render/maj/via-maj-B-2-cucina.jpg',
+          '/render/maj/via-maj-B-3-camera.jpg',
+          '/render/maj/via-maj-B-4-cabina-armadio.jpg',
+          '/render/maj/via-maj-B-5-bagno.jpg',
+        ],
+      },
+    ],
     personalizzabile: true,
     title: 'Via Maj',
     zona: 'Porta Romana',
