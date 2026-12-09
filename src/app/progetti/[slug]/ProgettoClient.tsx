@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowLeft, MapPin, Maximize2, DoorOpen, Building, Calendar, Check, Download, Box, ExternalLink, ChevronLeft, ChevronRight, Euro } from 'lucide-react'
@@ -150,9 +150,16 @@ function ModuloVisita({ progetto, appartamento }: { progetto: string; appartamen
   )
 }
 
-// ── Riquadro 3D lazy ───────────────────────────────────────────────────────
+// ── Riquadro 3D: auto su desktop (lg+), lazy su mobile ────────────────────
 function Tour3D({ src, titolo }: { src: string; titolo: string }) {
+  const [isDesktop, setIsDesktop] = useState(false)
   const [loaded, setLoaded] = useState(false)
+
+  useEffect(() => {
+    const desktop = window.innerWidth >= 1024
+    setIsDesktop(desktop)
+    setLoaded(desktop)
+  }, [src]) // riesegue al cambio di src (cambio tab)
 
   return (
     <div className="bg-brand-beige p-5">
@@ -223,7 +230,7 @@ export default function ProgettoClient({ project }: { project: Project | null })
   const hasAppartamenti = project.appartamenti && project.appartamenti.length > 0
 
   return (
-    <main>
+    <main className="overflow-x-hidden">
       <Navbar />
 
       {hasAppartamenti ? (
@@ -320,10 +327,10 @@ export default function ProgettoClient({ project }: { project: Project | null })
                       Appartamento già venduto, non più disponibile. Render e modello 3D restano come riferimento del progetto.
                     </p>
                   )}
-                  <div className="grid lg:grid-cols-5 gap-10">
+                  <div className="grid grid-cols-1 lg:grid-cols-5 gap-10">
                     {/* Colonna sinistra ~60% */}
-                    <div className="lg:col-span-3">
-                      <div className="flex items-center gap-3 mb-2">
+                    <div className="lg:col-span-3 min-w-0">
+                      <div className="flex items-center gap-3 mb-2 flex-wrap">
                         <h2 className="font-serif text-2xl font-semibold">{a.titolo}</h2>
                         {a.venduto
                           ? <span className="px-2.5 py-1 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-blu text-white">Venduto</span>
@@ -342,7 +349,7 @@ export default function ProgettoClient({ project }: { project: Project | null })
                     </div>
 
                     {/* Colonna destra — Scheda */}
-                    <div className="lg:col-span-2">
+                    <div className="lg:col-span-2 min-w-0">
                       <div className="bg-brand-beige p-6 sticky top-28">
                         <div className="mb-5">
                           {a.venduto ? (
