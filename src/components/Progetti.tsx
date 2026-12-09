@@ -155,9 +155,16 @@ function ProjectCard({ project, index }: { project: typeof projects[0]; index: n
   )
 }
 
+const IN_CORSO_ORDER = ['via-maj', 'via-piranesi', 'via-bergamo', 'via-botta']
+
 export default function Progetti() {
   const completati = projects.filter(p => p.status === 'completato')
-  const inCorso = projects.filter(p => p.status === 'in-corso')
+
+  const inCorsoRaw = projects.filter(p => p.status === 'in-corso')
+  const inCorso = [
+    ...IN_CORSO_ORDER.map(slug => inCorsoRaw.find(p => p.slug === slug)).filter(Boolean),
+    ...inCorsoRaw.filter(p => !IN_CORSO_ORDER.includes(p.slug)),
+  ] as typeof inCorsoRaw
 
   return (
     <section id="progetti" className="section-padding pt-12 md:pt-16 pb-20 md:pb-28 lg:pb-36 bg-white">

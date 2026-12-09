@@ -17,10 +17,10 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
-      <Approccio />
-      <Numeri />
-      <Qualita />
       <Progetti />
+      <Numeri />
+      <Approccio />
+      <Qualita />
       <Processo />
       <Team />
       <Contatti />
