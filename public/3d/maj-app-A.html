@@ -223,10 +223,12 @@ box(80,482,158,565,.1,.30,mat.tort,{r:.004});box(158,485,161,562,.31,.84,mat.bla
 box(78,255,165,566,.86,.9,mat.marble,{r:.003});box(88,492,150,556,.9,.904,mat.black,{sh:false});
 box(90,350,148,412,.885,.902,mat.steel,{sh:false});cyl(84,381,.016,.9,1.18,mat.chrome);box(84,378,108,384,1.16,1.18,mat.chrome,{r:.008});
 box(80,257,118,340,1.48,2.25,mat.tort,{r:.004});box(80,342,118,480,1.48,2.25,mat.tort,{r:.004});box(80,482,118,565,1.48,2.25,mat.tort,{r:.004});
-box(80,598,122,818,0,2.25,mat.tort,{r:.004});box(122,700,125,704,0,2.25,mat.gap,{sh:false});
+// suspended TV unit continuing the kitchen up to the window wall (20 cm from the floor, 40 cm high)
+box(80,568,130,818,.20,.60,mat.tort,{r:.004});[651,735].forEach(z=>box(130,z,133,z+2,.20,.60,mat.gap,{sh:false}));
+box(80,615,84,771,1.0,1.65,mat.tv,{r:.004});
 box(76,255,175,570,2.7,H,mat.ceil,{sh:false});box(171,257,175,568,2.685,2.7,mat.glow,{sh:false});
 rect(.04,px(566-257),wx(173),2.67,wz(411),wx(40),1.2,wz(411),55);
-block(76,253,168,570);block(76,595,126,820);
+block(76,253,168,570);block(76,566,134,820);
 // dining
 box(298,258,383,450,.72,.76,mat.oak,{r:.006});[[306,266],[375,266],[306,442],[375,442]].forEach(([x,z])=>box(x-3,z-3,x+3,z+3,0,.72,mat.black));
 chairs([[284,310,-Math.PI/2],[284,398,-Math.PI/2],[397,310,Math.PI/2],[397,398,Math.PI/2]]);block(265,255,415,455);
