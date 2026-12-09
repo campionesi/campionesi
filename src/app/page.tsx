@@ -5,7 +5,7 @@ import Hero from '@/components/Hero'
 import Approccio from '@/components/Approccio'
 import Numeri from '@/components/Numeri'
 import Qualita from '@/components/Qualita'
-import Progetti from '@/components/Progetti'
+import ProgettiInCorso, { ProgettiCompletati } from '@/components/Progetti'
 import Processo from '@/components/Processo'
 import Team from '@/components/Team'
 import Contatti from '@/components/Contatti'
@@ -17,12 +17,13 @@ export default function Home() {
     <main>
       <Navbar />
       <Hero />
-      <Progetti />
+      <ProgettiInCorso />
       <Numeri />
       <Approccio />
       <Qualita />
       <Processo />
       <Team />
+      <ProgettiCompletati />
       <Contatti />
       <Footer />
       <WhatsAppButton />
