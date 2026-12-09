@@ -223,7 +223,7 @@ export const projects: Project[] = [
     appartamenti: [
       {
         titolo: 'Appartamento A',
-        descrizione: 'Bilocale con soggiorno e cucina lineare, zona pranzo, camera matrimoniale con armadio a tutta parete e bagno finestrato.',
+        descrizione: 'Bilocale con soggiorno aperto sul corridoio, cucina lineare e zona pranzo, camera matrimoniale con armadio a tutta parete e bagno finestrato.',
         modello3d: '/3d/maj-app-A.html',
         renders: [
           '/render/maj/via-maj-A-1-zona-giorno.jpg',
