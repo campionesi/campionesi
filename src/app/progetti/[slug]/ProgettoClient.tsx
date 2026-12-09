@@ -95,46 +95,125 @@ function ModuloVisita({ progetto, appartamento }: { progetto: string; appartamen
   )
 }
 
-// ── Tour 3D: lazy su mobile, IntersectionObserver su desktop ──────────────
+// ── Tour 3D ───────────────────────────────────────────────────────────────
+// Desktop (≥1024): iframe inline, caricato via IntersectionObserver
+// Mobile (<1024): pulsante → modal fixed a schermo intero, history API per tasto indietro
 function Tour3D({ src, titolo }: { src: string; titolo: string }) {
-  const [loaded, setLoaded] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
+  const [desktopLoaded, setDesktopLoaded] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null)
+  const scrollYRef = useRef(0)
 
+  // Desktop: IntersectionObserver
   useEffect(() => {
-    setLoaded(false) // reset on src change
-    if (window.innerWidth < 1024) return // mobile: pulsante manuale
-
+    setDesktopLoaded(false)
+    if (window.innerWidth < 1024) return
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setLoaded(true); observer.disconnect() } },
+      ([entry]) => { if (entry.isIntersecting) { setDesktopLoaded(true); observer.disconnect() } },
       { threshold: 0.15 }
     )
-    if (ref.current) observer.observe(ref.current)
+    if (containerRef.current) observer.observe(containerRef.current)
     return () => observer.disconnect()
   }, [src])
 
+  // Gestione history API + scroll lock su mobile
+  const openModal = () => {
+    scrollYRef.current = window.scrollY
+    history.pushState({ tour3d: true }, '')
+    document.documentElement.style.overflow = 'hidden'
+    document.body.style.overflow = 'hidden'
+    setMobileOpen(true)
+    // requestFullscreen su Android/Chrome
+    if (modalRef.current && modalRef.current.requestFullscreen) {
+      modalRef.current.requestFullscreen().catch(() => {/* iPhone: ignorato */})
+    }
+  }
+
+  const closeModal = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {})
+    document.documentElement.style.overflow = ''
+    document.body.style.overflow = ''
+    setMobileOpen(false)
+    window.scrollTo(0, scrollYRef.current)
+  }
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onPop = () => closeModal()
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [mobileOpen]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Pulizia se il componente smonta mentre la modal è aperta
+  useEffect(() => {
+    return () => {
+      document.documentElement.style.overflow = ''
+      document.body.style.overflow = ''
+    }
+  }, [])
+
   return (
-    <div ref={ref} className="bg-brand-beige p-5">
+    <div ref={containerRef} className="bg-brand-beige p-5">
       <h4 className="font-serif text-lg font-semibold mb-3 flex items-center gap-2">
         <Box size={18} className="text-brand-oro" /> Esplora in 3D
       </h4>
-      {!loaded ? (
-        <div className="relative aspect-[4/3] flex flex-col items-center justify-center gap-4">
-          <button onClick={() => setLoaded(true)} className="btn-primary">Apri il tour 3D</button>
-          <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-sans text-xs text-brand-blu/50 hover:text-brand-oro transition-colors">
-            Schermo intero <ExternalLink size={12} />
-          </a>
+
+      {/* Mobile: pulsante che apre la modal */}
+      <div className="lg:hidden">
+        <div className="relative aspect-[4/3] flex flex-col items-center justify-center gap-4 bg-brand-beige-dark/30">
+          <button onClick={openModal} className="btn-primary">Apri il tour 3D</button>
         </div>
-      ) : (
-        <>
-          <div className="flex justify-end mb-1">
-            <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-sans text-xs text-brand-blu/50 hover:text-brand-oro transition-colors">
-              Schermo intero <ExternalLink size={12} />
-            </a>
+      </div>
+
+      {/* Desktop: iframe inline */}
+      <div className="hidden lg:block">
+        {!desktopLoaded ? (
+          <div className="relative aspect-[4/3] flex items-center justify-center bg-brand-beige-dark/30">
+            <span className="font-sans text-sm text-brand-blu/40">Caricamento…</span>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden">
-            <iframe src={src} title={`Tour 3D — ${titolo}`} className="absolute inset-0 w-full h-full border-0" allow="fullscreen; xr-spatial-tracking" />
+        ) : (
+          <>
+            <div className="flex justify-end mb-1">
+              <a href={src} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-sans text-xs text-brand-blu/50 hover:text-brand-oro transition-colors">
+                Schermo intero <ExternalLink size={12} />
+              </a>
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden">
+              <iframe src={src} title={`Tour 3D — ${titolo}`} className="absolute inset-0 w-full h-full border-0" allow="fullscreen; xr-spatial-tracking" />
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Modal fullscreen mobile */}
+      {mobileOpen && (
+        <div
+          ref={modalRef}
+          className="fixed inset-0 z-[200] bg-black"
+          style={{ touchAction: 'none', height: '100dvh' }}
+        >
+          {/* Barra superiore */}
+          <div className="absolute top-0 inset-x-0 z-10 flex items-center justify-between px-4 pt-safe"
+            style={{ paddingTop: 'env(safe-area-inset-top, 12px)', height: '52px', background: 'linear-gradient(to bottom, rgba(0,0,0,0.6), transparent)' }}>
+            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-white/80 truncate max-w-[70%]">{titolo}</span>
+            <button
+              onClick={() => { history.back() }}
+              className="flex items-center justify-center min-w-[44px] min-h-[44px] bg-white/20 backdrop-blur-sm text-white font-sans text-sm font-semibold rounded-sm px-3"
+              aria-label="Chiudi tour 3D"
+            >
+              ✕ Chiudi
+            </button>
           </div>
-        </>
+          {/* iframe a tutta pagina */}
+          <iframe
+            src={src}
+            title={`Tour 3D — ${titolo}`}
+            className="w-full border-0"
+            style={{ height: '100dvh', touchAction: 'auto' }}
+            allow="fullscreen; xr-spatial-tracking"
+          />
+        </div>
       )}
     </div>
   )
