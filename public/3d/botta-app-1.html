@@ -202,10 +202,10 @@ box(84,45,190,95,1.48,2.25,mat.tort,{r:.004});box(192,45,294,95,1.48,2.25,mat.to
 box(82,45,464,160,2.55,H,mat.ceil,{sh:false});box(84,155,462,159,2.535,2.55,mat.glow,{sh:false});
 block(82,43,466,138);
 
-// ---------- dining (round oak table near the kitchen, 3 chairs) ----------
+// ---------- dining (round oak table near the kitchen, 2 chairs) ----------
 cyl(170,268,.42,.72,.76,mat.oak,64);cyl(170,268,.05,0,.72,mat.black,24);cyl(170,268,.2,0,.02,mat.black,40);
-block(100,160,285,375);
-[[170,190,0],[250,268,-Math.PI/2],[170,346,Math.PI]].forEach(([x,z,r])=>{const g=new THREE.Group();g.position.set(wx(x),0,wz(z));g.rotation.y=r;
+block(100,198,240,338);block(140,160,200,215);block(140,322,200,378);
+[[170,190,0],[170,346,Math.PI]].forEach(([x,z,r])=>{const g=new THREE.Group();g.position.set(wx(x),0,wz(z));g.rotation.y=r;
   const seat=new THREE.Mesh(new THREE.BoxGeometry(.44,.05,.42),mat.chair);seat.position.y=.46;
   const back=new THREE.Mesh(new THREE.BoxGeometry(.44,.36,.035),mat.chair);back.position.set(0,.68,-.2);back.rotation.x=.14;
   [[-.17,-.16],[.17,-.16],[-.17,.16],[.17,.16]].forEach(([lx,lz])=>{const l=new THREE.Mesh(new THREE.CylinderGeometry(.014,.01,.46,10),mat.oak);l.position.set(lx*1.05,.22,lz*1.05);l.rotation.z=lx*.45;l.rotation.x=-lz*.45;l.castShadow=true;g.add(l)});
@@ -281,7 +281,7 @@ function setLight(n){night=n;$('tDay').setAttribute('aria-pressed',!n);$('tNight
 
 // ---------- rooms ----------
 const ROOMS=[
-  {n:'Soggiorno',c:[300,520],w:[230,330,330,560]},
+  {n:'Soggiorno',c:[300,520],w:[300,580,180,268]},
   {n:'Cucina',c:[270,120],w:[300,560,260,80]},
   {n:'Camera',c:[700,600],w:[540,760,800,500]},
   {n:'Bagno',c:[700,170],w:[540,175,800,160]},
