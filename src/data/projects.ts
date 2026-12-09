@@ -19,7 +19,7 @@ export interface Project {
   planimetria?: string
   renders?: string[]
   modelli3d?: { src: string; titolo: string }[]
-  appartamenti?: { titolo: string; descrizione?: string; modello3d?: string; renders: string[]; venduto?: boolean }[]
+  appartamenti?: { titolo: string; descrizione?: string; modello3d?: string; renders: string[]; venduto?: boolean; mq?: number }[]
   finiture: string[]
   images: string[]
   hero: string
@@ -192,6 +192,7 @@ export const projects: Project[] = [
         titolo: 'Appartamento 1',
         descrizione: 'Bilocale finito e arredato: zona giorno aperta con cucina lineare, tavolo da pranzo e angolo TV, camera matrimoniale con armadio a tutta parete e bagno con doccia a filo pavimento.',
         modello3d: '/3d/botta-app-1.html',
+        mq: 40,
         renders: [
           '/render/botta/via-botta-app1-1-zona-giorno.jpg',
           '/render/botta/via-botta-app1-2-soggiorno.jpg',
@@ -203,6 +204,7 @@ export const projects: Project[] = [
         titolo: 'Appartamento 2',
         descrizione: 'Bilocale con soggiorno con divano angolare e zona pranzo, cucina lineare, camera matrimoniale con armadio a tutta parete e bagno con doccia. Appartamento già venduto.',
         modello3d: '/3d/via-botta-app-2.html',
+        mq: 50,
         renders: [
           '/render/botta/via-botta-app2-1-soggiorno.jpg',
           '/render/botta/via-botta-app2-2-cucina.jpg',
@@ -235,11 +237,38 @@ export const projects: Project[] = [
     anno: '2026',
     consegna: 'Novembre 2026',
     unita: 2,
+    appartamenti: [
+      {
+        titolo: 'Trilocale',
+        descrizione: 'Trilocale con zona giorno aperta: cucina lineare, tavolo da pranzo, angolo TV con mobile sospeso e nicchia con piano scrivania e mensole; camera matrimoniale con bagno, seconda camera con cabina armadio a vista e bagno privato.',
+        modello3d: '/3d/via-bergamo-trilocale.html',
+        mq: 68,
+        renders: [
+          '/render/bergamo/via-bergamo-trilo-1-cucina-pranzo.jpg',
+          '/render/bergamo/via-bergamo-trilo-2-soggiorno.jpg',
+          '/render/bergamo/via-bergamo-trilo-3-camera-1.jpg',
+          '/render/bergamo/via-bergamo-trilo-4-camera-2-cabina.jpg',
+          '/render/bergamo/via-bergamo-trilo-5-bagno.jpg',
+        ],
+      },
+      {
+        titolo: 'Bilocale',
+        descrizione: 'Bilocale con zona giorno aperta: cucina lineare a 5 moduli che prosegue nel mobile TV sospeso, tavolo rotondo accanto al divano, camera matrimoniale con armadio a tutta parete e bagno con doccia a filo pavimento.',
+        modello3d: '/3d/via-bergamo-bilocale.html',
+        mq: 48,
+        renders: [
+          '/render/bergamo/via-bergamo-bilo-1-zona-giorno.jpg',
+          '/render/bergamo/via-bergamo-bilo-2-soggiorno.jpg',
+          '/render/bergamo/via-bergamo-bilo-3-camera.jpg',
+          '/render/bergamo/via-bergamo-bilo-4-bagno.jpg',
+        ],
+      },
+    ],
     finiture: ['Parquet in rovere spazzolato', 'Cucine italiane su misura', 'Sanitari sospesi di design', 'Infissi in legno massello', 'Domotica base'],
     images: [
-      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1200&q=80',
+      '/render/bergamo/via-bergamo-trilo-1-cucina-pranzo.jpg',
     ],
-    hero: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80',
+    hero: '/render/bergamo/via-bergamo-trilo-1-cucina-pranzo.jpg',
   },
   {
     slug: 'via-maj',
@@ -249,6 +278,7 @@ export const projects: Project[] = [
         titolo: 'Appartamento A',
         descrizione: 'Bilocale con soggiorno aperto sul corridoio, cucina lineare e zona pranzo, camera matrimoniale con armadio a tutta parete e bagno finestrato.',
         modello3d: '/3d/maj-app-A.html',
+        mq: 55,
         renders: [
           '/render/maj/via-maj-A-1-zona-giorno.jpg',
           '/render/maj/via-maj-A-2-soggiorno.jpg',
@@ -260,6 +290,7 @@ export const projects: Project[] = [
         titolo: 'Appartamento B',
         descrizione: 'Bilocale con soggiorno, cucina ad angolo, camera matrimoniale aperta su una cabina armadio e bagno.',
         modello3d: '/3d/maj-app-B.html',
+        mq: 45,
         renders: [
           '/render/maj/via-maj-B-1-soggiorno.jpg',
           '/render/maj/via-maj-B-2-cucina.jpg',
@@ -285,9 +316,9 @@ export const projects: Project[] = [
     unita: 2,
     finiture: ['Parquet in rovere massello', 'Mobili italiani', 'Sanitari sospesi italiani', 'Infissi in legno con doppio vetro', 'Impianti completamente rifatti'],
     images: [
-      'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1200&q=80',
+      '/render/maj/via-maj-A-1-zona-giorno.jpg',
     ],
-    hero: 'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=1600&q=80',
+    hero: '/render/maj/via-maj-A-1-zona-giorno.jpg',
   },
   {
     slug: 'via-piranesi',
@@ -297,6 +328,7 @@ export const projects: Project[] = [
         titolo: 'Appartamento 1 — con terrazzo',
         descrizione: 'Bilocale con terrazzo privato di 20 mq. Soggiorno aperto sulla cucina, camera matrimoniale, bagno e accesso diretto al terrazzo.',
         modello3d: '/3d/piranesi-app-1.html',
+        mq: 55,
         renders: [
           '/render/piranesi/piranesi-app1-1-zona-giorno.jpg',
           '/render/piranesi/piranesi-app1-2-cucina.jpg',
@@ -310,6 +342,7 @@ export const projects: Project[] = [
         titolo: 'Appartamento 2',
         descrizione: 'Bilocale luminoso con soggiorno, cucina a vista, camera matrimoniale e bagno.',
         modello3d: '/3d/piranesi-app-2.html',
+        mq: 50,
         renders: [
           '/render/piranesi/piranesi-app2-1-soggiorno.jpg',
           '/render/piranesi/piranesi-app2-2-cucina.jpg',
@@ -334,9 +367,9 @@ export const projects: Project[] = [
     unita: 2,
     finiture: ['Parquet in rovere massello', 'Cucine italiane su misura', 'Sanitari sospesi di design', 'Infissi in legno con doppio vetro', 'Impianti completamente rifatti'],
     images: [
-      'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1200&q=80',
+      '/render/piranesi/piranesi-app1-1-zona-giorno.jpg',
     ],
-    hero: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=1600&q=80',
+    hero: '/render/piranesi/piranesi-app1-1-zona-giorno.jpg',
   },
   {
     slug: 'via-reina',

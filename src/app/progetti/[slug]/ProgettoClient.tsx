@@ -1,20 +1,210 @@
 'use client'
 
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowLeft, MapPin, Maximize2, DoorOpen, Building, Calendar, Check, Download, Box, ExternalLink } from 'lucide-react'
+import { ArrowLeft, MapPin, Maximize2, DoorOpen, Building, Calendar, Check, Download, Box, ExternalLink, ChevronLeft, ChevronRight, Euro } from 'lucide-react'
 import { Project } from '@/data/projects'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import AnimatedSection from '@/components/AnimatedSection'
 
+// ── Gallery con scroll-snap e miniature ────────────────────────────────────
+function Gallery({ renders, titolo }: { renders: string[]; titolo: string }) {
+  const [current, setCurrent] = useState(0)
+
+  const prev = () => setCurrent(i => (i - 1 + renders.length) % renders.length)
+  const next = () => setCurrent(i => (i + 1) % renders.length)
+
+  return (
+    <div>
+      {/* Immagine principale */}
+      <div className="relative aspect-[3/2] bg-brand-beige overflow-hidden">
+        <img
+          src={renders[current]}
+          alt={`${titolo} — ${current + 1}`}
+          className="w-full h-full object-cover"
+        />
+        {renders.length > 1 && (
+          <>
+            <button
+              onClick={prev}
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-black/40 hover:bg-brand-blu flex items-center justify-center transition-colors"
+              aria-label="Precedente"
+            >
+              <ChevronLeft size={18} className="text-white" />
+            </button>
+            <button
+              onClick={next}
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 bg-black/40 hover:bg-brand-blu flex items-center justify-center transition-colors"
+              aria-label="Successivo"
+            >
+              <ChevronRight size={18} className="text-white" />
+            </button>
+            <span className="absolute bottom-3 right-3 bg-black/50 text-white text-xs font-sans px-2 py-0.5">
+              {current + 1} / {renders.length}
+            </span>
+          </>
+        )}
+      </div>
+      {/* Miniature */}
+      {renders.length > 1 && (
+        <div className="flex gap-2 mt-2 overflow-x-auto pb-1">
+          {renders.map((src, i) => (
+            <button
+              key={i}
+              onClick={() => setCurrent(i)}
+              className={`shrink-0 w-16 aspect-[3/2] overflow-hidden border-2 transition-all ${
+                i === current ? 'border-brand-oro' : 'border-transparent opacity-60 hover:opacity-100'
+              }`}
+            >
+              <img src={src} alt="" className="w-full h-full object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="font-sans text-xs text-brand-blu/40 mt-2">Immagini indicative: arredi e finiture possono variare.</p>
+    </div>
+  )
+}
+
+// ── Modulo prenota visita ──────────────────────────────────────────────────
+function ModuloVisita({ progetto, appartamento }: { progetto: string; appartamento: string }) {
+  const [open, setOpen] = useState(false)
+  const [form, setForm] = useState({
+    nome: '', cognome: '', email: '', telefono: '',
+    messaggio: `Vorrei visitare ${progetto} – ${appartamento}.`,
+  })
+  const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setStatus('loading')
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (res.ok) setStatus('done')
+      else setStatus('error')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  return (
+    <div>
+      <button
+        onClick={() => setOpen(o => !o)}
+        className="btn-primary w-full justify-center"
+      >
+        Prenota una visita
+      </button>
+      {open && (
+        <div className="mt-4 bg-white border border-brand-beige-dark p-5">
+          {status === 'done' ? (
+            <p className="font-sans text-sm text-green-700 font-medium">Grazie, ti ricontattiamo a breve.</p>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <input
+                  required placeholder="Nome"
+                  value={form.nome} onChange={e => setForm(f => ({ ...f, nome: e.target.value }))}
+                  className="border border-brand-beige-dark px-3 py-2 text-sm font-sans w-full focus:outline-none focus:border-brand-blu"
+                />
+                <input
+                  required placeholder="Cognome"
+                  value={form.cognome} onChange={e => setForm(f => ({ ...f, cognome: e.target.value }))}
+                  className="border border-brand-beige-dark px-3 py-2 text-sm font-sans w-full focus:outline-none focus:border-brand-blu"
+                />
+              </div>
+              <input
+                required type="email" placeholder="Email"
+                value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                className="border border-brand-beige-dark px-3 py-2 text-sm font-sans w-full focus:outline-none focus:border-brand-blu"
+              />
+              <input
+                placeholder="Telefono"
+                value={form.telefono} onChange={e => setForm(f => ({ ...f, telefono: e.target.value }))}
+                className="border border-brand-beige-dark px-3 py-2 text-sm font-sans w-full focus:outline-none focus:border-brand-blu"
+              />
+              <textarea
+                rows={3}
+                value={form.messaggio} onChange={e => setForm(f => ({ ...f, messaggio: e.target.value }))}
+                className="border border-brand-beige-dark px-3 py-2 text-sm font-sans w-full focus:outline-none focus:border-brand-blu resize-none"
+              />
+              {status === 'error' && <p className="font-sans text-xs text-red-600">Errore. Riprova o scrivici su WhatsApp.</p>}
+              <button
+                type="submit" disabled={status === 'loading'}
+                className="btn-primary w-full justify-center disabled:opacity-50"
+              >
+                {status === 'loading' ? 'Invio…' : 'Invia richiesta'}
+              </button>
+            </form>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ── Riquadro 3D lazy ───────────────────────────────────────────────────────
+function Tour3D({ src, titolo }: { src: string; titolo: string }) {
+  const [loaded, setLoaded] = useState(false)
+
+  return (
+    <div className="bg-brand-beige p-5">
+      <h4 className="font-serif text-lg font-semibold mb-3 flex items-center gap-2">
+        <Box size={18} className="text-brand-oro" /> Esplora in 3D
+      </h4>
+      {!loaded ? (
+        <div className="relative aspect-[4/3] flex flex-col items-center justify-center gap-4">
+          <button
+            onClick={() => setLoaded(true)}
+            className="btn-primary"
+          >
+            Apri il tour 3D
+          </button>
+          <a
+            href={src} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-sans text-xs text-brand-blu/50 hover:text-brand-oro transition-colors"
+          >
+            Schermo intero <ExternalLink size={12} />
+          </a>
+        </div>
+      ) : (
+        <>
+          <div className="flex justify-end mb-1">
+            <a href={src} target="_blank" rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-sans text-xs text-brand-blu/50 hover:text-brand-oro transition-colors">
+              Schermo intero <ExternalLink size={12} />
+            </a>
+          </div>
+          <div className="relative aspect-[4/3] overflow-hidden">
+            <iframe
+              src={src}
+              title={`Tour 3D — ${titolo}`}
+              className="absolute inset-0 w-full h-full border-0"
+              allow="fullscreen; xr-spatial-tracking"
+            />
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+// ── Main component ─────────────────────────────────────────────────────────
 const statusColors: Record<string, string> = {
   completato: 'bg-white/10 text-white border border-white/20',
   'in-corso': 'bg-brand-oro text-white',
 }
 
 export default function ProgettoClient({ project }: { project: Project | null }) {
+  const [activeTab, setActiveTab] = useState(0)
+
   if (!project) {
     return (
       <main>
@@ -30,215 +220,291 @@ export default function ProgettoClient({ project }: { project: Project | null })
     )
   }
 
+  const hasAppartamenti = project.appartamenti && project.appartamenti.length > 0
+
   return (
     <main>
       <Navbar />
 
-      {/* Hero — tipografico, niente foto */}
-      <section className="relative bg-brand-blu flex items-end overflow-hidden min-h-[50vh]">
-        {/* Decorative logo */}
-        <div className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 pointer-events-none select-none">
-          <img
-            src="/logo-icon.png"
-            alt=""
-            className="w-48 md:w-64 lg:w-80 opacity-[0.06]"
-          />
-        </div>
+      {hasAppartamenti ? (
+        // ── LAYOUT CON APPARTAMENTI ──────────────────────────────────────
+        <>
+          {/* Hero con immagine */}
+          <section className="relative overflow-hidden" style={{ minHeight: '380px', maxHeight: '620px', height: '60vh' }}>
+            {project.hero && (
+              <img
+                src={project.hero}
+                alt={project.title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70" />
+            <div className="relative z-10 h-full flex flex-col justify-end section-padding pb-10 max-w-7xl mx-auto w-full">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
+                <Link
+                  href="/#progetti"
+                  className="inline-flex items-center gap-2 text-white/60 hover:text-white text-sm font-sans mb-6 transition-colors"
+                >
+                  <ArrowLeft size={16} /> Tutti i progetti
+                </Link>
+                {(project.personalizzabile || project.zona) && (
+                  <p className="font-sans text-xs uppercase tracking-widest text-brand-oro mb-3">
+                    {project.zona}{project.personalizzabile ? ' · Personalizzabile' : ''}
+                  </p>
+                )}
+                <h1 className="font-serif text-4xl md:text-6xl font-semibold text-white leading-tight mb-3">
+                  {project.title}
+                </h1>
+                <p className="font-sans text-sm text-white/70 max-w-xl">{project.shortDescription}</p>
+              </motion.div>
+            </div>
+          </section>
 
-        <div className="relative z-10 section-padding py-20 md:py-28 w-full max-w-7xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <Link
-              href="/#progetti"
-              className="inline-flex items-center gap-2 text-white/50 hover:text-white text-sm font-sans mb-10 transition-colors"
-            >
-              <ArrowLeft size={16} /> Tutti i progetti
-            </Link>
-
-            <div className="flex items-center gap-3 mb-6">
-              <span className={`px-3 py-1.5 text-xs font-sans font-medium uppercase tracking-wider ${statusColors[project.status]}`}>
-                {project.statusLabel}
-              </span>
-              {project.personalizzabile && (
-                <span className="px-3 py-1.5 text-xs font-sans font-medium uppercase tracking-wider bg-brand-oro text-white">
-                  Personalizzabile
-                </span>
+          {/* Fascia dati */}
+          <div className="bg-brand-blu text-white section-padding py-5">
+            <div className="max-w-7xl mx-auto flex flex-wrap gap-6 md:gap-10">
+              <div>
+                <span className="block text-[10px] font-sans uppercase tracking-widest text-white/40 mb-0.5">Superficie</span>
+                <span className="font-sans text-sm font-medium">{project.mq} mq</span>
+              </div>
+              <div>
+                <span className="block text-[10px] font-sans uppercase tracking-widest text-white/40 mb-0.5">Tipologia</span>
+                <span className="font-sans text-sm font-medium">{project.locali}</span>
+              </div>
+              {project.piano && (
+                <div>
+                  <span className="block text-[10px] font-sans uppercase tracking-widest text-white/40 mb-0.5">Piano</span>
+                  <span className="font-sans text-sm font-medium">{project.piano}</span>
+                </div>
+              )}
+              {project.consegna && (
+                <div>
+                  <span className="block text-[10px] font-sans uppercase tracking-widest text-white/40 mb-0.5">Consegna</span>
+                  <span className="font-sans text-sm font-medium">{project.consegna}</span>
+                </div>
               )}
             </div>
+          </div>
 
-            <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-semibold text-white mb-4 leading-tight">
-              {project.title}
-            </h1>
+          {/* Appartamenti */}
+          <section className="section-padding py-14 md:py-20">
+            <div className="max-w-7xl mx-auto">
 
-            <div className="flex items-center gap-2 text-white/40">
-              <MapPin size={14} />
-              <span className="font-sans text-sm">{project.indirizzo}</span>
-            </div>
-          </motion.div>
-        </div>
-      </section>
+              {/* Tab */}
+              <div className="flex gap-2 mb-10 flex-wrap">
+                {project.appartamenti!.map((a, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveTab(i)}
+                    className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-sans font-semibold uppercase tracking-wider transition-colors ${
+                      activeTab === i
+                        ? 'bg-brand-blu text-white'
+                        : 'bg-brand-beige text-brand-blu/60 hover:bg-brand-beige-dark'
+                    }`}
+                  >
+                    {a.titolo}
+                    {a.venduto && (
+                      <span className={`text-[10px] px-1.5 py-0.5 ${activeTab === i ? 'bg-white/20 text-white' : 'bg-brand-blu text-white'}`}>
+                        Venduto
+                      </span>
+                    )}
+                  </button>
+                ))}
+              </div>
 
-      {/* Details */}
-      <section className="section-padding py-16 md:py-24">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-3 gap-16">
+              {/* Contenuto appartamento attivo */}
+              {project.appartamenti!.map((a, i) => (
+                <div key={i} className={i === activeTab ? 'block' : 'hidden'}>
+                  {a.venduto && (
+                    <p className="font-sans text-sm text-brand-blu/50 italic mb-6">
+                      Appartamento già venduto, non più disponibile. Render e modello 3D restano come riferimento del progetto.
+                    </p>
+                  )}
+                  <div className="grid lg:grid-cols-5 gap-10">
+                    {/* Colonna sinistra ~60% */}
+                    <div className="lg:col-span-3">
+                      <div className="flex items-center gap-3 mb-2">
+                        <h2 className="font-serif text-2xl font-semibold">{a.titolo}</h2>
+                        {a.venduto
+                          ? <span className="px-2.5 py-1 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-blu text-white">Venduto</span>
+                          : <span className="px-2.5 py-1 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-oro text-white">Disponibile</span>
+                        }
+                      </div>
+                      {a.descrizione && (
+                        <p className="font-sans text-sm text-brand-blu/60 mb-6 leading-relaxed">{a.descrizione}</p>
+                      )}
+                      {a.renders.length > 0 && <Gallery renders={a.renders} titolo={a.titolo} />}
+                      {a.modello3d && (
+                        <div className="mt-8">
+                          <Tour3D src={a.modello3d} titolo={`${project.title} — ${a.titolo}`} />
+                        </div>
+                      )}
+                    </div>
 
-            {/* Main content */}
-            <div className="lg:col-span-2 order-2 lg:order-1">
-              <AnimatedSection>
-                <h2 className="heading-section mb-6">Il Progetto</h2>
-                <p className="body-text mb-12">{project.description}</p>
-              </AnimatedSection>
-
-              {project.appartamenti && project.appartamenti.length > 0 ? (
-                <AnimatedSection delay={0.1}>
-                  {/* Nav appartamenti */}
-                  <div className="flex gap-3 mb-10 border-b border-brand-beige-dark pb-4">
-                    {project.appartamenti.map((a, i) => (
-                      <a
-                        key={i}
-                        href={`#appartamento-${i + 1}`}
-                        className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu/50 hover:text-brand-oro transition-colors"
-                      >
-                        {a.titolo}
-                        {a.venduto && (
-                          <span className="px-2 py-0.5 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-blu text-white">Venduto</span>
-                        )}
-                        {!a.venduto && (
-                          <span className="px-2 py-0.5 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-oro text-white">Disponibile</span>
-                        )}
-                      </a>
-                    ))}
-                  </div>
-
-                  <div className="space-y-20 mb-12">
-                    {project.appartamenti.map((a, i) => (
-                      <div key={i} id={`appartamento-${i + 1}`}>
-                        <div className="flex items-center gap-3 mb-2">
-                          <h3 className="font-serif text-2xl font-semibold">{a.titolo}</h3>
-                          {a.venduto && (
-                            <span className="px-3 py-1 text-xs font-sans font-semibold uppercase tracking-wider bg-brand-blu text-white">Venduto</span>
-                          )}
-                          {!a.venduto && (
-                            <span className="px-3 py-1 text-xs font-sans font-semibold uppercase tracking-wider bg-brand-oro text-white">Disponibile</span>
+                    {/* Colonna destra — Scheda */}
+                    <div className="lg:col-span-2">
+                      <div className="bg-brand-beige p-6 sticky top-28">
+                        <div className="mb-5">
+                          {a.venduto ? (
+                            <span className="inline-block px-3 py-1.5 text-xs font-sans font-semibold uppercase tracking-wider bg-brand-blu/10 text-brand-blu/60 border border-brand-blu/20">
+                              Venduto
+                            </span>
+                          ) : (
+                            <span className="inline-block px-3 py-1.5 text-xs font-sans font-semibold uppercase tracking-wider bg-green-50 text-green-700 border border-green-200">
+                              Disponibile
+                            </span>
                           )}
                         </div>
-                        {a.venduto && (
-                          <p className="font-sans text-sm text-brand-blu/50 mb-4 italic">Appartamento già venduto, non più disponibile. Render e modello 3D restano come riferimento del progetto.</p>
-                        )}
-                        {a.descrizione && (
-                          <p className="font-sans text-sm text-brand-blu/60 mb-8">{a.descrizione}</p>
-                        )}
-
-                        {/* Render */}
-                        {a.renders.length > 0 && (
-                          <div className="mb-10">
-                            <div className="grid grid-cols-2 gap-3">
-                              {a.renders.map((src, j) => (
-                                <a
-                                  key={j}
-                                  href={src}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="overflow-hidden aspect-[4/3] bg-brand-beige block"
-                                >
-                                  <img
-                                    src={src}
-                                    alt={`${a.titolo} — render ${j + 1}`}
-                                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                                  />
-                                </a>
-                              ))}
+                        <div className="space-y-4 mb-6">
+                          {a.mq && (
+                            <div className="flex items-center gap-3">
+                              <Maximize2 size={16} className="text-brand-oro shrink-0" />
+                              <div>
+                                <span className="block text-[10px] font-sans text-brand-blu/50 uppercase tracking-wider">Superficie</span>
+                                <span className="text-sm font-sans font-medium">{a.mq} mq</span>
+                              </div>
                             </div>
-                            <p className="font-sans text-xs text-brand-blu/40 mt-3">Immagini indicative: arredi e finiture possono variare.</p>
+                          )}
+                          {project.piano && (
+                            <div className="flex items-center gap-3">
+                              <Building size={16} className="text-brand-oro shrink-0" />
+                              <div>
+                                <span className="block text-[10px] font-sans text-brand-blu/50 uppercase tracking-wider">Piano</span>
+                                <span className="text-sm font-sans font-medium">{project.piano}</span>
+                              </div>
+                            </div>
+                          )}
+                          <div className="flex items-center gap-3">
+                            <DoorOpen size={16} className="text-brand-oro shrink-0" />
+                            <div>
+                              <span className="block text-[10px] font-sans text-brand-blu/50 uppercase tracking-wider">Locali</span>
+                              <span className="text-sm font-sans font-medium">
+                                {a.titolo.toLowerCase().includes('trilocale') ? 'Trilocale'
+                                  : a.titolo.toLowerCase().includes('bilocale') ? 'Bilocale'
+                                  : project.locali.split('+')[0].trim()}
+                              </span>
+                            </div>
                           </div>
-                        )}
+                          {project.consegna && (
+                            <div className="flex items-center gap-3">
+                              <Calendar size={16} className="text-brand-oro shrink-0" />
+                              <div>
+                                <span className="block text-[10px] font-sans text-brand-blu/50 uppercase tracking-wider">Consegna</span>
+                                <span className="text-sm font-sans font-medium">{project.consegna}</span>
+                              </div>
+                            </div>
+                          )}
+                          <div className="flex items-center gap-3">
+                            <Euro size={16} className="text-brand-oro shrink-0" />
+                            <div>
+                              <span className="block text-[10px] font-sans text-brand-blu/50 uppercase tracking-wider">Prezzo</span>
+                              <span className="text-sm font-sans font-medium">Su richiesta</span>
+                            </div>
+                          </div>
+                        </div>
 
-                        {/* Modello 3D */}
-                        {a.modello3d && (
-                          <div>
-                            <h4 className="font-serif text-lg font-semibold mb-3 flex items-center gap-2">
-                              <Box size={18} className="text-brand-oro" /> Esplora in 3D
-                            </h4>
-                            <p className="font-sans text-sm text-brand-blu/60 mb-4">
-                              Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;.
-                            </p>
-                            <div className="flex items-center justify-end mb-2">
-                              <a
-                                href={a.modello3d}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
-                              >
-                                Schermo intero <ExternalLink size={13} />
-                              </a>
-                            </div>
-                            <div className="hidden md:block relative w-full aspect-[16/10] bg-brand-beige overflow-hidden">
-                              <iframe
-                                src={a.modello3d}
-                                title={`Modello 3D — ${project.title}, ${a.titolo}`}
-                                className="absolute inset-0 w-full h-full border-0"
-                                allow="fullscreen; xr-spatial-tracking"
-                                loading="lazy"
-                              />
-                            </div>
+                        <div className="space-y-3">
+                          {!a.venduto && (
+                            <ModuloVisita progetto={project.title} appartamento={a.titolo} />
+                          )}
+                          {project.planimetria && (
                             <a
-                              href={a.modello3d}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors"
+                              href={project.planimetria}
+                              download
+                              className="inline-flex items-center justify-center gap-2 w-full border border-brand-blu text-brand-blu px-6 py-3 text-sm font-sans font-medium uppercase tracking-wider hover:bg-brand-blu hover:text-white transition-all duration-300"
                             >
-                              <Box size={24} className="text-brand-oro" />
-                              <span className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu">Esplora in 3D</span>
-                              <ExternalLink size={16} className="text-brand-oro" />
+                              <Download size={15} />
+                              Scarica planimetria (PDF)
                             </a>
-                          </div>
-                        )}
+                          )}
+                        </div>
                       </div>
-                    ))}
+                    </div>
                   </div>
-                </AnimatedSection>
-              ) : (
-                <>
+                </div>
+              ))}
+
+              {/* Finiture */}
+              <AnimatedSection delay={0.1} className="mt-16">
+                <h3 className="font-serif text-2xl font-semibold mb-8">Finiture e Materiali</h3>
+                <div className="grid sm:grid-cols-2 gap-3">
+                  {project.finiture.map(f => (
+                    <div key={f} className="flex items-center gap-3 p-4 bg-brand-beige">
+                      <Check size={16} className="text-brand-oro shrink-0" />
+                      <span className="text-sm font-sans text-brand-blu">{f}</span>
+                    </div>
+                  ))}
+                </div>
+              </AnimatedSection>
+            </div>
+          </section>
+        </>
+      ) : (
+        // ── LAYOUT ORIGINALE (senza appartamenti) ───────────────────────
+        <>
+          <section className="relative bg-brand-blu flex items-end overflow-hidden min-h-[50vh]">
+            <div className="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 pointer-events-none select-none">
+              <img src="/logo-icon.png" alt="" className="w-48 md:w-64 lg:w-80 opacity-[0.06]" />
+            </div>
+            <div className="relative z-10 section-padding py-20 md:py-28 w-full max-w-7xl mx-auto">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}>
+                <Link href="/#progetti" className="inline-flex items-center gap-2 text-white/50 hover:text-white text-sm font-sans mb-10 transition-colors">
+                  <ArrowLeft size={16} /> Tutti i progetti
+                </Link>
+                <div className="flex items-center gap-3 mb-6">
+                  <span className={`px-3 py-1.5 text-xs font-sans font-medium uppercase tracking-wider ${statusColors[project.status]}`}>
+                    {project.statusLabel}
+                  </span>
+                  {project.personalizzabile && (
+                    <span className="px-3 py-1.5 text-xs font-sans font-medium uppercase tracking-wider bg-brand-oro text-white">
+                      Personalizzabile
+                    </span>
+                  )}
+                </div>
+                <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-semibold text-white mb-4 leading-tight">
+                  {project.title}
+                </h1>
+                <div className="flex items-center gap-2 text-white/40">
+                  <MapPin size={14} />
+                  <span className="font-sans text-sm">{project.indirizzo}</span>
+                </div>
+              </motion.div>
+            </div>
+          </section>
+
+          <section className="section-padding py-16 md:py-24">
+            <div className="max-w-7xl mx-auto">
+              <div className="grid lg:grid-cols-3 gap-16">
+                <div className="lg:col-span-2 order-2 lg:order-1">
+                  <AnimatedSection>
+                    <h2 className="heading-section mb-6">Il Progetto</h2>
+                    <p className="body-text mb-12">{project.description}</p>
+                  </AnimatedSection>
+
                   {project.modelli3d && project.modelli3d.length > 0 && (
                     <AnimatedSection delay={0.1}>
                       <h3 className="font-serif text-2xl font-semibold mb-3 flex items-center gap-3">
                         <Box size={22} className="text-brand-oro" /> Esplora in 3D
                       </h3>
                       <p className="font-sans text-sm text-brand-blu/60 mb-8">
-                        Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;. Arredi e finiture sono quelli che usiamo nei nostri appartamenti.
+                        Ruota il modello o entra nelle stanze con &ldquo;Passeggia&rdquo;.
                       </p>
                       <div className="space-y-10 mb-12">
                         {project.modelli3d.map(m => (
                           <div key={m.src}>
                             <div className="flex items-center justify-end mb-3">
-                              <a
-                                href={m.src}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors"
-                              >
+                              <a href={m.src} target="_blank" rel="noopener noreferrer"
+                                className="hidden md:inline-flex items-center gap-1.5 font-sans text-xs uppercase tracking-wider text-brand-oro hover:text-brand-blu transition-colors">
                                 Schermo intero <ExternalLink size={13} />
                               </a>
                             </div>
                             <div className="hidden md:block relative w-full aspect-[16/10] bg-brand-beige overflow-hidden">
-                              <iframe
-                                src={m.src}
-                                title={`Modello 3D — ${project.title}, ${m.titolo}`}
+                              <iframe src={m.src} title={`Modello 3D — ${project.title}, ${m.titolo}`}
                                 className="absolute inset-0 w-full h-full border-0"
-                                allow="fullscreen; xr-spatial-tracking"
-                                loading="lazy"
-                              />
+                                allow="fullscreen; xr-spatial-tracking" loading="lazy" />
                             </div>
-                            <a
-                              href={m.src}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors"
-                            >
+                            <a href={m.src} target="_blank" rel="noopener noreferrer"
+                              className="md:hidden flex items-center justify-center gap-3 w-full py-8 bg-brand-beige hover:bg-brand-beige/80 transition-colors">
                               <Box size={24} className="text-brand-oro" />
                               <span className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu">Esplora in 3D</span>
                               <ExternalLink size={16} className="text-brand-oro" />
@@ -255,118 +521,102 @@ export default function ProgettoClient({ project }: { project: Project | null })
                       <div className="grid grid-cols-2 gap-3 mb-12">
                         {project.renders.map((src, j) => (
                           <div key={j} className="overflow-hidden aspect-[4/3] bg-brand-beige">
-                            <img
-                              src={src}
-                              alt={`Render ${j + 1} — ${project.title}`}
-                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-                            />
+                            <img src={src} alt={`Render ${j + 1} — ${project.title}`}
+                              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
                           </div>
                         ))}
                       </div>
                     </AnimatedSection>
                   )}
-                </>
-              )}
 
-              <AnimatedSection delay={0.2}>
-                <h3 className="font-serif text-2xl font-semibold mb-8">Finiture e Materiali</h3>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  {project.finiture.map(f => (
-                    <div key={f} className="flex items-center gap-3 p-4 bg-brand-beige">
-                      <Check size={16} className="text-brand-oro shrink-0" />
-                      <span className="text-sm font-sans text-brand-blu">{f}</span>
+                  <AnimatedSection delay={0.2}>
+                    <h3 className="font-serif text-2xl font-semibold mb-8">Finiture e Materiali</h3>
+                    <div className="grid sm:grid-cols-2 gap-3">
+                      {project.finiture.map(f => (
+                        <div key={f} className="flex items-center gap-3 p-4 bg-brand-beige">
+                          <Check size={16} className="text-brand-oro shrink-0" />
+                          <span className="text-sm font-sans text-brand-blu">{f}</span>
+                        </div>
+                      ))}
                     </div>
-                  ))}
+                  </AnimatedSection>
                 </div>
-              </AnimatedSection>
-            </div>
 
-            {/* Sidebar */}
-            <div className="order-1 lg:order-2">
-              <AnimatedSection delay={0.15}>
-                <div className="bg-brand-beige p-8 sticky top-28">
-                  {project.personalizzabile && (
-                    <div className="flex items-start gap-3 bg-brand-oro/10 border border-brand-oro/30 p-4 mb-6">
-                      <span className="text-brand-oro mt-0.5">✦</span>
-                      <div>
-                        <p className="font-sans text-xs font-semibold uppercase tracking-wider text-brand-oro mb-1">Personalizzabile</p>
-                        <p className="font-sans text-xs text-brand-blu/60 leading-relaxed">Acquistando su carta puoi scegliere disposizione degli ambienti, finiture e materiali.</p>
-                      </div>
-                    </div>
-                  )}
-
-                  <h3 className="font-serif text-lg font-bold mb-6">Dettagli</h3>
-                  <div className="space-y-5">
-                    <div className="flex items-center gap-4">
-                      <Maximize2 size={18} className="text-brand-oro" />
-                      <div>
-                        <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">Superficie</span>
-                        <span className="text-sm font-sans font-medium">{project.mq} mq</span>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <DoorOpen size={18} className="text-brand-oro" />
-                      <div>
-                        <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">Tipologia</span>
-                        <span className="text-sm font-sans font-medium">{project.locali}</span>
-                      </div>
-                    </div>
-                    {project.piano && (
-                      <div className="flex items-center gap-4">
-                        <Building size={18} className="text-brand-oro" />
-                        <div>
-                          <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">Piano</span>
-                          <span className="text-sm font-sans font-medium">{project.piano}</span>
+                <div className="order-1 lg:order-2">
+                  <AnimatedSection delay={0.15}>
+                    <div className="bg-brand-beige p-8 sticky top-28">
+                      {project.personalizzabile && (
+                        <div className="flex items-start gap-3 bg-brand-oro/10 border border-brand-oro/30 p-4 mb-6">
+                          <span className="text-brand-oro mt-0.5">✦</span>
+                          <div>
+                            <p className="font-sans text-xs font-semibold uppercase tracking-wider text-brand-oro mb-1">Personalizzabile</p>
+                            <p className="font-sans text-xs text-brand-blu/60 leading-relaxed">Acquistando su carta puoi scegliere disposizione degli ambienti, finiture e materiali.</p>
+                          </div>
+                        </div>
+                      )}
+                      <h3 className="font-serif text-lg font-bold mb-6">Dettagli</h3>
+                      <div className="space-y-5">
+                        <div className="flex items-center gap-4">
+                          <Maximize2 size={18} className="text-brand-oro" />
+                          <div>
+                            <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">Superficie</span>
+                            <span className="text-sm font-sans font-medium">{project.mq} mq</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <DoorOpen size={18} className="text-brand-oro" />
+                          <div>
+                            <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">Tipologia</span>
+                            <span className="text-sm font-sans font-medium">{project.locali}</span>
+                          </div>
+                        </div>
+                        {project.piano && (
+                          <div className="flex items-center gap-4">
+                            <Building size={18} className="text-brand-oro" />
+                            <div>
+                              <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">Piano</span>
+                              <span className="text-sm font-sans font-medium">{project.piano}</span>
+                            </div>
+                          </div>
+                        )}
+                        <div className="flex items-center gap-4">
+                          <Calendar size={18} className="text-brand-oro" />
+                          <div>
+                            <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">
+                              {project.consegna ? 'Consegna prevista' : 'Anno'}
+                            </span>
+                            <span className="text-sm font-sans font-medium">{project.consegna ?? project.anno}</span>
+                          </div>
                         </div>
                       </div>
-                    )}
-                    <div className="flex items-center gap-4">
-                      <Calendar size={18} className="text-brand-oro" />
-                      <div>
-                        <span className="block text-xs font-sans text-brand-blu/50 uppercase tracking-wider">
-                          {project.consegna ? 'Consegna prevista' : 'Anno'}
-                        </span>
-                        <span className="text-sm font-sans font-medium">
-                          {project.consegna ?? project.anno}
-                        </span>
+                      <div className="border-t border-brand-beige-dark mt-8 pt-8">
+                        <p className="text-xs font-sans text-brand-blu/50 mb-1 uppercase tracking-wider">Unità abitative</p>
+                        <p className="font-serif text-3xl font-bold text-brand-oro">{project.unita}</p>
+                      </div>
+                      <div className="mt-8 space-y-3">
+                        <Link href="/#contatti" className="btn-primary w-full justify-center">
+                          Richiedi Informazioni
+                        </Link>
+                        <a href={`https://wa.me/393454636063?text=Buongiorno%2C%20vorrei%20informazioni%20sul%20progetto%20${encodeURIComponent(project.title)}`}
+                          target="_blank" rel="noopener noreferrer" className="btn-outline w-full justify-center">
+                          Scrivi su WhatsApp
+                        </a>
+                        {project.planimetria && (
+                          <a href={project.planimetria} download
+                            className="inline-flex items-center justify-center gap-2 w-full border border-brand-oro text-brand-oro px-8 py-4 text-sm font-sans font-medium uppercase tracking-wider hover:bg-brand-oro hover:text-white transition-all duration-300">
+                            <Download size={16} />
+                            Scarica Planimetria
+                          </a>
+                        )}
                       </div>
                     </div>
-                  </div>
-
-                  <div className="border-t border-brand-beige-dark mt-8 pt-8">
-                    <p className="text-xs font-sans text-brand-blu/50 mb-1 uppercase tracking-wider">Unità abitative</p>
-                    <p className="font-serif text-3xl font-bold text-brand-oro">{project.unita}</p>
-                  </div>
-
-                  <div className="mt-8 space-y-3">
-                    <Link href="/#contatti" className="btn-primary w-full justify-center">
-                      Richiedi Informazioni
-                    </Link>
-                    <a
-                      href={`https://wa.me/393454636063?text=Buongiorno%2C%20vorrei%20informazioni%20sul%20progetto%20${encodeURIComponent(project.title)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline w-full justify-center"
-                    >
-                      Scrivi su WhatsApp
-                    </a>
-                    {project.planimetria && (
-                      <a
-                        href={project.planimetria}
-                        download
-                        className="inline-flex items-center justify-center gap-2 w-full border border-brand-oro text-brand-oro px-8 py-4 text-sm font-sans font-medium uppercase tracking-wider hover:bg-brand-oro hover:text-white transition-all duration-300"
-                      >
-                        <Download size={16} />
-                        Scarica Planimetria
-                      </a>
-                    )}
-                  </div>
+                  </AnimatedSection>
                 </div>
-              </AnimatedSection>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
+        </>
+      )}
 
       <Footer />
       <WhatsAppButton />
