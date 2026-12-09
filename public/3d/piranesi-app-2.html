@@ -244,7 +244,7 @@ sofa(352,1038,578,1128,.08,.42);sofa(350,1013,580,1043,.36,.84,.07);sofa(350,103
 [[385,1043],[445,1043],[505,1043]].forEach(([x,z])=>{const c=sofa(x,z,x+52,z+20,.42,.8,.08);c.rotation.x=.2});
 [[354,1015],[578,1015],[354,1128],[578,1128]].forEach(([x,z])=>cyl(x,z,.012,0,.08,mat.black,10));
 block(348,1010,582,1132);
-box(368,1310,578,1340,.28,.62,mat.tortD,{r:.006});box(380,1336,566,1340,1.05,1.75,mat.tv,{r:.004});block(365,1305,580,1342);
+box(368,1310,578,1340,.20,.60,mat.tortD,{r:.006});box(380,1336,566,1340,1.05,1.75,mat.tv,{r:.004});block(365,1305,580,1342);
 const leaf=M(0x5f7149,.85);
 const olive=(x,z,s=1)=>{cyl(x,z,.22*s,0,.5*s,mat.tortD,32);cyl(x,z,.025,.5*s,1.25*s,mat.oak,8);
   [[0,1.45,0,.32],[.18,1.3,.08,.22],[-.16,1.35,-.06,.24],[.05,1.62,-.1,.2],[-.08,1.25,.15,.2]].forEach(([dx,y,dz,r])=>{const m=new THREE.Mesh(new THREE.IcosahedronGeometry(r*s,1),leaf);m.position.set(wx(x)+dx*s,y*s,wz(z)+dz*s);m.castShadow=true;root.add(m)})};

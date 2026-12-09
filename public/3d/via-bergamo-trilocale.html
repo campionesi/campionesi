@@ -230,7 +230,7 @@ cyl(1060,890,.4,.72,.76,mat.oak,64);cyl(1060,890,.05,0,.72,mat.black,24);cyl(106
 chairs([[975,890,Math.PI/2],[1145,890,-Math.PI/2],[1060,975,Math.PI]]);block(950,820,1170,1000);
 {const l=new THREE.Mesh(new THREE.SphereGeometry(.24,32,16),mat.duvet);l.scale.y=.75;l.position.set(wx(1060),2.05,wz(890));root.add(l)}
 // suspended TV unit continuing the kitchen up to the window wall
-box(1327,655,1526,717,.30,.70,mat.tort,{r:.004});[1393,1459].forEach(x=>box(x,717,x+2,720,.30,.70,mat.gap,{sh:false}));
+box(1327,655,1526,717,.20,.60,mat.tort,{r:.004});[1393,1459].forEach(x=>box(x,717,x+2,720,.20,.60,mat.gap,{sh:false}));
 box(1350,655,1500,659,1.0,1.62,mat.tv,{r:.004});block(1325,652,1528,722);
 // sofa against the bottom wall, facing the kitchen
 sofa(1277,960,1505,1068,.08,.42);sofa(1275,1048,1507,1080,.36,.84,.07);sofa(1275,958,1299,1070,.36,.6,.06);sofa(1483,958,1507,1070,.36,.6,.06);
