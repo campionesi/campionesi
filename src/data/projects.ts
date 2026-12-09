@@ -19,7 +19,7 @@ export interface Project {
   planimetria?: string
   renders?: string[]
   modelli3d?: { src: string; titolo: string }[]
-  appartamenti?: { titolo: string; descrizione?: string; modello3d?: string; renders: string[] }[]
+  appartamenti?: { titolo: string; descrizione?: string; modello3d?: string; renders: string[]; venduto?: boolean }[]
   finiture: string[]
   images: string[]
   hero: string
@@ -175,24 +175,48 @@ export const projects: Project[] = [
   {
     slug: 'via-botta',
     planimetria: '/planimetria-via-botta.pdf',
-    modelli3d: [{ src: '/3d/via-botta-app-2.html', titolo: 'Appartamento 2' }],
     title: 'Via Botta',
     zona: 'Porta Romana',
     indirizzo: 'Via Botta, Milano',
     status: 'in-corso',
     statusLabel: 'In Corso',
     description: 'Frazionamento di 110 mq in due bilocali indipendenti in Porta Romana. I lavori sono in corso: entrambe le unità saranno consegnate complete di arredi e finiture di pregio. Acquistando su carta è possibile personalizzare layout e materiali.',
-    shortDescription: '2 bilocali da 110 mq totali in Porta Romana — consegna ottobre 2026.',
+    shortDescription: '2 bilocali da 110 mq totali in Porta Romana — pronto da abitare.',
     mq: 110,
     locali: '2 Bilocali',
     anno: '2026',
-    consegna: 'Ottobre 2026',
+    consegna: 'Pronto da abitare',
     unita: 2,
+    appartamenti: [
+      {
+        titolo: 'Appartamento 1',
+        descrizione: 'Bilocale finito e arredato: zona giorno aperta con cucina lineare, tavolo da pranzo e angolo TV, camera matrimoniale con armadio a tutta parete e bagno con doccia a filo pavimento.',
+        modello3d: '/3d/botta-app-1.html',
+        renders: [
+          '/render/botta/via-botta-app1-1-zona-giorno.jpg',
+          '/render/botta/via-botta-app1-2-soggiorno.jpg',
+          '/render/botta/via-botta-app1-3-camera.jpg',
+          '/render/botta/via-botta-app1-4-bagno.jpg',
+        ],
+      },
+      {
+        titolo: 'Appartamento 2',
+        descrizione: 'Bilocale con soggiorno con divano angolare e zona pranzo, cucina lineare, camera matrimoniale con armadio a tutta parete e bagno con doccia. Appartamento già venduto.',
+        modello3d: '/3d/via-botta-app-2.html',
+        renders: [
+          '/render/botta/via-botta-app2-1-soggiorno.jpg',
+          '/render/botta/via-botta-app2-2-cucina.jpg',
+          '/render/botta/via-botta-app2-3-camera.jpg',
+          '/render/botta/via-botta-app2-4-bagno.jpg',
+        ],
+        venduto: true,
+      },
+    ],
     finiture: ['Parquet in rovere massello', 'Mobili italiani su misura', 'Sanitari sospesi italiani', 'Infissi in legno', 'Climatizzazione canalizzata'],
     images: [
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80',
+      '/render/botta/via-botta-app1-1-zona-giorno.jpg',
     ],
-    hero: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80',
+    hero: '/render/botta/via-botta-app1-1-zona-giorno.jpg',
   },
   {
     slug: 'via-bergamo',

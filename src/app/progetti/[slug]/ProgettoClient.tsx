@@ -101,9 +101,15 @@ export default function ProgettoClient({ project }: { project: Project | null })
                       <a
                         key={i}
                         href={`#appartamento-${i + 1}`}
-                        className="font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu/50 hover:text-brand-oro transition-colors"
+                        className="inline-flex items-center gap-2 font-sans text-sm font-semibold uppercase tracking-wider text-brand-blu/50 hover:text-brand-oro transition-colors"
                       >
                         {a.titolo}
+                        {a.venduto && (
+                          <span className="px-2 py-0.5 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-blu text-white">Venduto</span>
+                        )}
+                        {!a.venduto && (
+                          <span className="px-2 py-0.5 text-[10px] font-sans font-semibold uppercase tracking-wider bg-brand-oro text-white">Disponibile</span>
+                        )}
                       </a>
                     ))}
                   </div>
@@ -111,7 +117,18 @@ export default function ProgettoClient({ project }: { project: Project | null })
                   <div className="space-y-20 mb-12">
                     {project.appartamenti.map((a, i) => (
                       <div key={i} id={`appartamento-${i + 1}`}>
-                        <h3 className="font-serif text-2xl font-semibold mb-2">{a.titolo}</h3>
+                        <div className="flex items-center gap-3 mb-2">
+                          <h3 className="font-serif text-2xl font-semibold">{a.titolo}</h3>
+                          {a.venduto && (
+                            <span className="px-3 py-1 text-xs font-sans font-semibold uppercase tracking-wider bg-brand-blu text-white">Venduto</span>
+                          )}
+                          {!a.venduto && (
+                            <span className="px-3 py-1 text-xs font-sans font-semibold uppercase tracking-wider bg-brand-oro text-white">Disponibile</span>
+                          )}
+                        </div>
+                        {a.venduto && (
+                          <p className="font-sans text-sm text-brand-blu/50 mb-4 italic">Appartamento già venduto, non più disponibile. Render e modello 3D restano come riferimento del progetto.</p>
+                        )}
                         {a.descrizione && (
                           <p className="font-sans text-sm text-brand-blu/60 mb-8">{a.descrizione}</p>
                         )}
