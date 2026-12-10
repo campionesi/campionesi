@@ -227,7 +227,7 @@ box(970,655,1330,770,2.55,H,mat.ceil,{sh:false});box(972,766,1328,770,2.535,2.55
 rect(px(1328-972),.04,wx(1150),2.52,wz(768),wx(1150),1.0,wz(620),55);block(972,652,1330,750);
 // dining: small round table
 cyl(1060,890,.4,.72,.76,mat.oak,64);cyl(1060,890,.05,0,.72,mat.black,24);cyl(1060,890,.2,0,.02,mat.black,40);
-chairs([[975,890,Math.PI/2],[1145,890,-Math.PI/2],[1060,975,Math.PI]]);block(950,820,1170,1000);
+chairs([[975,890,Math.PI/2],[1145,890,-Math.PI/2]]);block(950,825,1170,955);
 {const l=new THREE.Mesh(new THREE.SphereGeometry(.24,32,16),mat.duvet);l.scale.y=.75;l.position.set(wx(1060),2.05,wz(890));root.add(l)}
 // suspended TV unit continuing the kitchen up to the window wall
 box(1327,655,1526,717,.20,.60,mat.tort,{r:.004});[1393,1459].forEach(x=>box(x,717,x+2,720,.20,.60,mat.gap,{sh:false}));
@@ -308,7 +308,7 @@ function setLight(n){night=n;$('tDay').setAttribute('aria-pressed',!n);$('tNight
 // ---------- rooms ----------
 const ROOMS=[
   {n:'Soggiorno',c:[1250,950],w:[940,1080,1400,800]},
-  {n:'Cucina',c:[1100,700],w:[1250,1050,1100,690]},
+  {n:'Cucina',c:[1100,700],w:[1210,1060,1100,690]},
   {n:'Camera 1',c:[300,250],w:[520,400,250,150]},
   {n:'Camera 2',c:[1300,450],w:[1080,300,1350,550]},
   {n:'Cabina',c:[1040,200],w:[1060,330,980,120]},
